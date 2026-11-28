@@ -28,7 +28,7 @@
  "image": "https://harpragames.com/knighted/og-knighted.jpg",
  "url": "https://harpragames.com/knighted/knights-tour",
  "datePublished": "2026-11-17",
- "dateModified": "2026-11-17",
+ "dateModified": "2026-11-28",
  "about": [{ "@type": "Thing", "name": "Knight's tour", "sameAs": "https://en.wikipedia.org/wiki/Knight%27s_tour" }],
  "author": { "@type": "Organization", "name": "Harpra Games", "url": "https://harpragames.com/" },
  "publisher": { "@type": "Organization", "@id": "https://harpragames.com/#org", "name": "Harpra Games", "logo": { "@type": "ImageObject", "url": "https://harpragames.com/brand/harpra-logo.png" } }
@@ -52,7 +52,7 @@
    "name": "How many possible Knight’s Tours exist on a standard 8×8 chessboard?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "It depends on how you count. There are 26,534,728,821,064 closed tours if each direction counts separately, or 13,267,364,410,532 if a tour and its reverse count as one. Add the open tours and there are 19,591,828,170,979,904 in all, counting each direction. In these figures, a tour that is just another one turned or mirrored still counts as a different tour."
+    "text": "It depends on how you count. Counted as loops, with no starting square, there are 26,534,728,821,064 closed tours if each direction counts separately, or 13,267,364,410,532 if a tour and its reverse count as one. Counted from every starting square instead, open and closed tours together, there are 19,591,828,170,979,904, each direction counted separately; on that count every closed loop appears 128 times, once from each of its 64 squares in each direction. In all these figures, a tour that is just another one turned or mirrored still counts as a different tour."
    }
   },
   {
@@ -100,12 +100,17 @@
   in step), the promotion card, and play/pause/step/restart on the hero.
 
   EVERY HISTORICAL OR MATHEMATICAL CLAIM HERE IS SOURCED (list at the foot of
-  the page). Rudrata and al-Adli: Jelliss and Wikipedia. Nilakantha, the Turk,
-  Warnsdorff 1823, Schwenk 1991, Conrad et al. 1994, Parberry 1997, Takefuji
-  and Lee 1992, the tour counts (Lobbing and Wegener 1996, McKay 1997), the
-  magic-tour result (2003): Wikipedia "Knight's tour". Euler's paper (1759,
-  printed 1766), the knight's graph and its edge count 4(n-2)(n-1), Hamiltonian
-  path and cycle, the torus: MathWorld "Knight Graph". Do not add a claim
+  the page). Rudrata and al-Adli: Jelliss and Wikipedia. Nilakantha (date
+  uncertain, about 1600 or 1700), the Turk, Warnsdorff 1823, Takefuji and Lee
+  1992: Wikipedia "Knight's tour". Schwenk 1991, Conrad et al. 1994, Parberry
+  1997, Lobbing and Wegener 1996, McKay 1997: the papers themselves (cited at
+  the foot). The tour counts: OEIS A165134 (directed Hamiltonian paths, so
+  every start square: each closed loop counts 128 times) and A001230 (closed,
+  undirected); keep the two counting conventions apart. Magic tours: MathWorld
+  "Magic Tour" (Beverley 1848, NOT Euler; no 8x8 magic tour, 2003). Euler's
+  paper (1759, printed 1766), the knight's graph and its edge count
+  4(n-2)(n-1), Hamiltonian path and cycle, the torus: MathWorld "Knight Graph".
+  Content review 2026-11-28 (owner's reviewers). Do not add a claim
   without a source. The hand-solving tips are game advice, not history.
 
   THE BOARDS ARE THE APP'S OWN LOOK: indigo pillow tiles with cream move
@@ -163,7 +168,7 @@
 
     <h2 id="the-challenge">The challenge: every square, exactly once</h2>
     <p>A knight's tour is a route that lands the knight on every square of the board exactly once. Start anywhere, keep jumping, and never return to a square you have already visited. On a standard 8×8 board, that is 63 jumps without a single mistake.</p>
-    <p>The first twenty moves feel easy. Then the board fills up, and the knight starts running out of places to go. Corners are the trap: if you use up both of a corner's two neighbours without visiting the corner, it is lost for good, and you may not find out until thirty moves later.</p>
+    <p>The first twenty moves feel easy. Then the board fills up, and the knight starts running out of places to go. Corners are the trap: once the knight has been to both of a corner's two neighbours and moved on without visiting the corner, it is lost for good, and you may not find out until thirty moves later.</p>
     <p>There is no shortage of answers. Mathematicians have counted more than 13 trillion different closed tours on a standard board alone, and far more open ones. The difficulty is that there are vastly more ways to go wrong.</p>
 
     <h2 id="open-closed">Open vs closed tours</h2>
@@ -188,8 +193,8 @@
     <h2 id="history">History</h2>
     <ul class="timeline">
         <li><b>Around 840.</b> Tours appear in early Arabic writing on <i>shatranj</i>, the ancestor of chess. One is credited to al-Adli ar-Rumi, a shatranj master who wrote one of the game's earliest books, and his is a closed tour. It survives in a later manuscript.</li>
-        <li><b>Around 900, India.</b> The Sanskrit poet Rudrata, in his book on poetics <i>Kavyalankara</i>, wrote verses whose syllables can be read by following a knight's path over half a chessboard. It is one of the earliest known knight's tours.</li>
-        <li><b>Before Euler, India.</b> The scholar Nilakantha recorded tours, including symmetrical ones, at least sixty years before Euler took up the problem.</li>
+        <li><b>9th century, India.</b> The Sanskrit poet Rudrata, in his book on poetics <i>Kavyalankara</i>, wrote verses whose syllables can be read by following a knight's path over half a chessboard. It is one of the earliest known knight's tours.</li>
+        <li><b>Before Euler, India.</b> The scholar Nilakantha recorded tours, including symmetrical ones, in his <i>Bhagavantabhaskara</i>. Its date is uncertain, about 1600 or about 1700, so the tours came at least sixty years before Euler took up the problem.</li>
         <li><b>1759.</b> The mathematician Leonhard Euler wrote <i>Solution of a curious question which does not seem to be subject to any analysis</i> for the Berlin Academy, printed in 1766. It was one of the first mathematical studies of the puzzle, showing ways to build new tours from old ones and to complete partial tours.</li>
         <li><b>Late 1700s.</b> The Turk, a famous chess-playing "machine" that was secretly worked by a hidden player, performed a closed knight's tour for its audiences.</li>
         <li><b>1823.</b> H. C. von Warnsdorff published a simple rule for finding a tour by hand, still the best-known trick for the puzzle (see <a href="#solving">below</a>).</li>
@@ -204,7 +209,7 @@
         <figcaption class="muted">The knight's graph of a 5×5 board: 25 dots and 48 lines. Each number shows how many lines meet at that square: just 2 at a corner, 8 in the centre.</figcaption>
     </figure>
     <p>A knight's tour is then a <strong>Hamiltonian path</strong> on that graph: a route along the lines that visits every dot exactly once. A closed tour is a <strong>Hamiltonian cycle</strong>, a path whose two ends are joined. Finding Hamiltonian paths in a general network is one of the famously hard problems of computer science, with no fast method known.</p>
-    <p>The knight's graph is a happy exception. It has so much regular structure that tours can be built very quickly, in time that grows only in step with the number of squares, by splitting a big board into small pieces, touring each piece and stitching the pieces together (Conrad and colleagues, 1994; Parberry, 1997).</p>
+    <p>The knight's graph is a happy exception. It has so much regular structure that, on most rectangular boards big enough to have a tour, one can be built very quickly, in time that grows only in step with the number of squares, by splitting a big board into small pieces, touring each piece and stitching the pieces together (Conrad and colleagues, 1994; Parberry, 1997).</p>
 
     <h2 id="solving">Solving strategies</h2>
     <h3>Warnsdorff's rule</h3>
@@ -216,7 +221,7 @@
             <figcaption class="tour-cap">Indigo: already visited. Green: each square’s onward moves</figcaption>
         </figure>
         <ol class="tour-steps">
-            <li><b>List the moves.</b> Three moves in, the knight is on c1. It can jump to a2, d3 or e2.</li>
+            <li><b>List the moves.</b> After two jumps, with the knight on its third square, c1, it can jump to a2, d3 or e2.</li>
             <li><b>Count onward moves.</b> For each one, count the unvisited squares the knight could jump to from there: <b>a2</b> has 2, <b>d3</b> has 7 and <b>e2</b> has 5.</li>
             <li><b>Pick the fewest.</b> Jump to a2. With only 2 ways out, it is the square most at risk of being cut off, so visit it now.</li>
             <li><b>Repeat.</b> Do the same from each new square until the board is full.</li>
@@ -231,25 +236,25 @@
     <ul>
         <li><b>Work the edges first.</b> Start on an edge or in a corner, and sweep around the rim before heading for the middle.</li>
         <li><b>Never strand a corner.</b> When a corner has only one way in left, go there soon, or it will have to be your very last square.</li>
-        <li><b>Count the ways in.</b> A square with just one unvisited neighbour can only be your final square, and you can only have one of those.</li>
-        <li><b>Save the middle for last.</b> Central squares are the easiest to get in and out of, so they are the best squares to finish on.</li>
+        <li><b>Count the ways in.</b> Unless the knight can jump to it right now, a square with just one unvisited neighbour can only be your final square, and you can only have one of those.</li>
+        <li><b>Save the middle for last.</b> Central squares are the easiest to get in and out of, so they usually make the best squares to finish on.</li>
         <li><b>Step back further.</b> When you hit a dead end, the mistake is usually several moves back. Undo a few moves, not just one.</li>
     </ul>
 
     <h2 id="facts">Interesting facts</h2>
     <ul class="tour-facts">
-        <li><b>26,534,728,821,064</b> closed tours on a standard board, or 13,267,364,410,532 if a tour and the same tour run backwards count as one.</li>
-        <li><b>19,591,828,170,979,904</b> tours in all, open and closed, counting each direction separately.</li>
-        <li><b>5×5</b> is the smallest square board with a tour. The 2×2, 3×3 and 4×4 boards have none, and every rectangle at least 5 squares on each side has at least one (Conrad and colleagues, 1994).</li>
+        <li><b>26,534,728,821,064</b> closed tours on a standard board, each counted once as a loop with no starting square, or 13,267,364,410,532 if a tour and the same tour run backwards count as one.</li>
+        <li><b>19,591,828,170,979,904</b> tours in all, open and closed, counted a different way: every starting square and both directions separately, so each closed loop appears 128 times, once from each of its 64 squares in each direction.</li>
+        <li><b>5×5</b> is the smallest non-trivial square board with a tour (a 1×1 board is a tour of one square). The 2×2, 3×3 and 4×4 boards have none, and every rectangle at least 5 squares on each side has at least one (Conrad and colleagues, 1994).</li>
         <li><b>Closed tours are picky.</b> A rectangle has one unless both its sides are odd, its shorter side is 1, 2 or 4 squares, or it is 3 squares wide and 4, 6 or 8 long (Schwenk, 1991).</li>
-        <li><b>No magic tour.</b> A computer search in 2003 showed that no 8×8 tour numbers the board so that every row, column and diagonal adds up to the same total. Tours where just the rows and columns match do exist, and Euler drew one.</li>
+        <li><b>No magic tour.</b> A computer search in 2003 showed that no 8×8 tour numbers the board so that every row, column and diagonal adds up to the same total. Tours where just the rows and columns match do exist: William Beverley published a famous one in 1848.</li>
         <li><b>Beyond the chessboard.</b> Mathematicians study tours on boards of every size and shape, even on a torus, a board whose edges wrap around to meet each other.</li>
     </ul>
 
     <section class="faq tour-faq" aria-labelledby="h-faq">
         <h2 id="h-faq">Frequently asked questions</h2>
         <details><summary>Can a knight visit all 64 squares of a standard chessboard exactly once?</summary><div class="answer"><p>Yes. A route that does it is called a knight’s tour, and a standard 8×8 board has trillions of them. Because closed tours exist, a tour can even start on any square you like. <a href="#the-challenge">More</a></p></div></details>
-        <details><summary>How many possible Knight’s Tours exist on a standard 8×8 chessboard?</summary><div class="answer"><p>It depends on how you count. There are 26,534,728,821,064 closed tours if each direction counts separately, or 13,267,364,410,532 if a tour and its reverse count as one. Add the open tours and there are 19,591,828,170,979,904 in all, counting each direction. In these figures, a tour that is just another one turned or mirrored still counts as a different tour. <a href="#facts">More</a></p></div></details>
+        <details><summary>How many possible Knight’s Tours exist on a standard 8×8 chessboard?</summary><div class="answer"><p>It depends on how you count. Counted as loops, with no starting square, there are 26,534,728,821,064 closed tours if each direction counts separately, or 13,267,364,410,532 if a tour and its reverse count as one. Counted from every starting square instead, open and closed tours together, there are 19,591,828,170,979,904, each direction counted separately; on that count every closed loop appears 128 times, once from each of its 64 squares in each direction. In all these figures, a tour that is just another one turned or mirrored still counts as a different tour. <a href="#facts">More</a></p></div></details>
         <details><summary>What is the difference between an open and a closed Knight’s Tour?</summary><div class="answer"><p>In a closed tour the last square is one knight’s move from the first, so the knight could jump straight back and go round again. In an open tour it cannot. Closed tours are harder to find, and some boards have none at all. <a href="#open-closed">More</a></p></div></details>
         <details><summary>What is Warnsdorff’s Rule, and how does it help solve a Knight’s Tour?</summary><div class="answer"><p>Published by H. C. von Warnsdorff in 1823, it says: always jump to the square with the fewest onward moves. That visits the hard-to-reach squares before they can be cut off. It is a rule of thumb, not a guarantee, but on a standard board it finds a complete tour remarkably often. <a href="#solving">More</a></p></div></details>
         <details><summary>Is the Knight’s Tour difficult to solve?</summary><div class="answer"><p>By hand, it is harder than it looks. The first moves are easy, then corners and edges get cut off, often without you noticing until many moves later. Warnsdorff’s rule and a little practice make it far more manageable, and a computer can build a tour almost instantly. <a href="#the-challenge">More</a></p></div></details>
@@ -271,9 +276,14 @@
     <section class="sources">
         <h2>References</h2>
         <ul>
-            <li>G. P. Jelliss, <a href="https://mayhematics.com/t/1a.htm">Early History of Knight's Tours</a> (al-Adli, Rudrata).</li>
-            <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Knight%27s_tour">Knight's tour</a> (Nilakantha, the Turk, Warnsdorff, Schwenk's theorem, which boards have tours, the number of tours, magic tours, divide and conquer, neural networks).</li>
-            <li>Eric W. Weisstein, <a href="https://mathworld.wolfram.com/KnightGraph.html">Knight Graph</a>, MathWorld (the knight's graph, Euler's paper, Hamiltonian paths and cycles, tours on a torus).</li>
+            <li>G. P. Jelliss, <a href="https://mayhematics.com/t/1a.htm">Early History of Knight's Tours</a> (al-Adli, Rudrata, Nilakantha, Euler's paper).</li>
+            <li>A. J. Schwenk, <a href="https://doi.org/10.1080/0025570X.1991.11977627">Which Rectangular Chessboards Have a Knight's Tour?</a>, <i>Mathematics Magazine</i> 64(5), 325–332, 1991 (which boards have a closed tour).</li>
+            <li>A. Conrad, T. Hindrichs, H. Morsy and I. Wegener, <a href="https://doi.org/10.1016/0166-218X(92)00170-Q">Solution of the Knight's Hamiltonian Path Problem on Chessboards</a>, <i>Discrete Applied Mathematics</i> 50(2), 125–134, 1994 (which boards have a tour, building one in linear time).</li>
+            <li>I. Parberry, <a href="https://doi.org/10.1016/S0166-218X(96)00010-8">An Efficient Algorithm for the Knight's Tour Problem</a>, <i>Discrete Applied Mathematics</i> 73(3), 251–260, 1997 (divide and conquer).</li>
+            <li>M. Löbbing and I. Wegener, <a href="https://doi.org/10.37236/1229">The Number of Knight's Tours Equals 33,439,123,484,294</a>, <i>Electronic Journal of Combinatorics</i> 3(1), R5, 1996, and B. D. McKay, <i>Knight's Tours of an 8×8 Chessboard</i>, Technical Report TR-CS-97-03, Australian National University, 1997 (the closed-tour count, and its correction).</li>
+            <li>OEIS, <a href="https://oeis.org/A165134">A165134</a> (every tour, counted from each starting square in each direction) and <a href="https://oeis.org/A001230">A001230</a> (closed tours, a tour and its reverse counted once).</li>
+            <li>Eric W. Weisstein, <a href="https://mathworld.wolfram.com/KnightGraph.html">Knight Graph</a> and <a href="https://mathworld.wolfram.com/MagicTour.html">Magic Tour</a>, MathWorld (the knight's graph, Euler's paper, Hamiltonian paths and cycles, tours on a torus; Beverley's 1848 tour and the 2003 search).</li>
+            <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Knight%27s_tour">Knight's tour</a> (Nilakantha, the Turk, Warnsdorff, neural networks).</li>
             <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Hamiltonian_path">Hamiltonian path</a>.</li>
             <li>ChessBase, <a href="https://en.chessbase.com/post/euler-and-the-knights-tour">Euler and the Knight's Tour</a> (Euler's paper).</li>
         </ul>
