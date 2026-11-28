@@ -27,7 +27,7 @@ the code (comments at the top of each page say where).
 | `knighted/google-play-badge.svg` | Google's official "Get it on Google Play" badge (English, web colour), unaltered, from its Partner Marketing Hub (2026-10-25). Keep it at least 28px tall on a plain background; the footer carries Google's trademark line |
 | `knighted/knighted-logo.webp` | The app's wordmark (`public/knighted_logo_rich.webp`) at 900 px wide |
 | `knighted/favicon.*`, `knighted/apple-touch-icon.png` | The app's own K icon: the tab icon of the Knighted! pages |
-| `knighted/shots/` | Screens and the board in all eight themes, taken from the app through the harness routes (`scripts/lib/app-routes.mjs`, `gotoRoute`, 412x915 at 2x, as a Premium player so no ad slot shows), resized to WebP. Retake them when the app's look changes |
+| `knighted/shots/` | Screens and the board in all eight themes, taken from the app through the harness routes (`scripts/lib/app-routes.mjs`, `gotoRoute`, 412x915 at 2x, as a Premium player so no ad slot shows), resized to WebP. Retake them when the app's look changes, with `scripts/site-shots.mjs`: it sets a believable game clock and one consistent returning player, because a route plays its moves in a blink (the Daily shot read 11 moves in 00:02 until 2026-11-28). `knighted/og-knighted.jpg` shows the Daily shot, so change it with it |
 | `knighted/art/` | The app's medal art (`public/medals/v2`, shown only where it means medals) and two board crops from the shots. Card icons are inline line icons in the app's Premium-tile style |
 | `brand/` | Harpra Games: the logo (from `public/harpra_transparent.png`) and its "H" on navy as the studio pages' tab icon |
 | `CNAME`, `.nojekyll` | GitHub Pages: the custom domain, and serve files as they are |
