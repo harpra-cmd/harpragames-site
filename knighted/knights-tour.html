@@ -194,7 +194,7 @@
     <ul class="timeline">
         <li><b>Around 840.</b> Tours appear in early Arabic writing on <i>shatranj</i>, the ancestor of chess. One is credited to al-Adli ar-Rumi, a shatranj master who wrote one of the game's earliest books, and his is a closed tour. It survives in a later manuscript.</li>
         <li><b>9th century, India.</b> The Sanskrit poet Rudrata, in his book on poetics <i>Kavyalankara</i>, wrote verses whose syllables can be read by following a knight's path over half a chessboard. It is one of the earliest known knight's tours.</li>
-        <li><b>Before Euler, India.</b> The scholar Nilakantha recorded tours, including symmetrical ones, in his <i>Bhagavantabhaskara</i>. Its date is uncertain, about 1600 or about 1700, so the tours came at least sixty years before Euler took up the problem.</li>
+        <li><b>Before Euler, India.</b> The scholar Nilakantha recorded tours, including symmetrical ones, in his <i>Bhagavantabhaskara</i>. Its date is uncertain, about 1600 or about 1700, but either way it came before Euler took up the problem in 1759.</li>
         <li><b>1759.</b> The mathematician Leonhard Euler wrote <i>Solution of a curious question which does not seem to be subject to any analysis</i> for the Berlin Academy, printed in 1766. It was one of the first mathematical studies of the puzzle, showing ways to build new tours from old ones and to complete partial tours.</li>
         <li><b>Late 1700s.</b> The Turk, a famous chess-playing "machine" that was secretly worked by a hidden player, performed a closed knight's tour for its audiences.</li>
         <li><b>1823.</b> H. C. von Warnsdorff published a simple rule for finding a tour by hand, still the best-known trick for the puzzle (see <a href="#solving">below</a>).</li>
@@ -209,7 +209,7 @@
         <figcaption class="muted">The knight's graph of a 5×5 board: 25 dots and 48 lines. Each number shows how many lines meet at that square: just 2 at a corner, 8 in the centre.</figcaption>
     </figure>
     <p>A knight's tour is then a <strong>Hamiltonian path</strong> on that graph: a route along the lines that visits every dot exactly once. A closed tour is a <strong>Hamiltonian cycle</strong>, a path whose two ends are joined. Finding Hamiltonian paths in a general network is one of the famously hard problems of computer science, with no fast method known.</p>
-    <p>The knight's graph is a happy exception. It has so much regular structure that, on most rectangular boards big enough to have a tour, one can be built very quickly, in time that grows only in step with the number of squares, by splitting a big board into small pieces, touring each piece and stitching the pieces together (Conrad and colleagues, 1994; Parberry, 1997).</p>
+    <p>The knight's graph is a happy exception. It has so much regular structure that a tour can be built very quickly, on every square board from 5×5 up and on most rectangular boards big enough to have one, in time that grows only in step with the number of squares, by splitting a big board into small pieces, touring each piece and stitching the pieces together (Conrad and colleagues, 1994; Parberry, 1997).</p>
 
     <h2 id="solving">Solving strategies</h2>
     <h3>Warnsdorff's rule</h3>
@@ -237,7 +237,7 @@
         <li><b>Work the edges first.</b> Start on an edge or in a corner, and sweep around the rim before heading for the middle.</li>
         <li><b>Never strand a corner.</b> When a corner has only one way in left, go there soon, or it will have to be your very last square.</li>
         <li><b>Count the ways in.</b> Unless the knight can jump to it right now, a square with just one unvisited neighbour can only be your final square, and you can only have one of those.</li>
-        <li><b>Save the middle for last.</b> Central squares are the easiest to get in and out of, so they usually make the best squares to finish on.</li>
+        <li><b>Save the middle for last.</b> Central squares are the easiest to get in and out of, so they usually make the best squares to finish on, as long as you don't cut part of the board off.</li>
         <li><b>Step back further.</b> When you hit a dead end, the mistake is usually several moves back. Undo a few moves, not just one.</li>
     </ul>
 
