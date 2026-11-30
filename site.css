@@ -523,6 +523,7 @@ main { flex: 1; }
 .codex-legend .sw.blocked::after { font-size: 14px; }
 .codex-legend .sw.watch, .codex-legend .sw.problem, .codex-legend .sw.clue { outline-width: 2px; }
 .codex-legend .sw.missed { outline-offset: -3px; }
+.codex-legend .sw.calm, .codex-legend .sw.lost { outline-offset: -3px; }
 .codex-step { margin-top: var(--s5); scroll-margin-top: 16px; }
 .codex-step h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--s2); }
 .codex-num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--gold-gradient); color: var(--color-ink-on-gold); font: 700 15px/30px var(--font-head); text-align: center; }
