@@ -495,6 +495,18 @@ main { flex: 1; }
 .sources h2 { font: 700 14px/1.3 var(--font-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-primary); }
 .sources li, .sources p { font-size: 14px; color: var(--color-text-secondary); }
 
+/* ── Where to look (Help & Support) and Hints that teach (Get Knighted!) ── */
+/* 2026-11-30: one job per page. Support opens by pointing each kind of
+   question to its page; Get Knighted!'s hints card links the Codex. */
+.orient { margin: 0 0 var(--s5); }
+.orient-title { margin: 0 0 8px; font: 700 13px/1.3 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--color-primary) !important; }
+.orient-list { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 8px; }
+.orient-list li { margin: 0; }
+.orient-list b { color: var(--color-text-cream); }
+.hints-card { max-width: 640px; margin: 0 auto; }
+.hints-card h2 { font-size: clamp(20px, 3.4vw, 24px); margin: 0 0 var(--s2); }
+.hints-card p { margin: 0 0 var(--s2); }
+.hints-card .hints-codex { margin: 0; color: var(--color-text-cream); }
 /* ── The Knight's Codex (/knighted/how-to-solve) ─────────────────────── */
 /* ONE SMALL BOARD PER HABIT, THREE STEPS (owner and designer, 2026-11-30):
    1 the problem, 2 the wrong way, 3 the right way; played by

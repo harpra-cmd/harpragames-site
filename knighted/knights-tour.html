@@ -41,43 +41,13 @@
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "Can a knight visit all 64 squares of a standard chessboard exactly once?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Yes. A route that does it is called a knight’s tour, and a standard 8×8 board has trillions of them. Because closed tours exist, a tour can even start on any square you like."
-   }
+   "name": "Can a knight’s tour start on any square?",
+   "acceptedAnswer": { "@type": "Answer", "text": "On a standard 8×8 board, yes. Closed tours exist, and a closed tour is a loop, so you can join it at any square and go round. On some other boards it matters where you start: a 5×5 board, for example, has tours only from certain squares." }
   },
   {
    "@type": "Question",
-   "name": "How many possible Knight’s Tours exist on a standard 8×8 chessboard?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "It depends on how you count. Counted as loops, with no starting square, there are 26,534,728,821,064 closed tours if each direction counts separately, or 13,267,364,410,532 if a tour and its reverse count as one. Counted from every starting square instead, open and closed tours together, there are 19,591,828,170,979,904, each direction counted separately; on that count every closed loop appears 128 times, once from each of its 64 squares in each direction. In all these figures, a tour that is just another one turned or mirrored still counts as a different tour."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What is the difference between an open and a closed Knight’s Tour?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "In a closed tour the last square is one knight’s move from the first, so the knight could jump straight back and go round again. In an open tour it cannot. Closed tours are harder to find, and some boards have none at all."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What is Warnsdorff’s Rule, and how does it help solve a Knight’s Tour?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Published by H. C. von Warnsdorff in 1823, it says: always jump to the square with the fewest onward moves. That visits the hard-to-reach squares before they can be cut off. It is a rule of thumb, not a guarantee, but on a standard board it finds a complete tour remarkably often."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Is the Knight’s Tour difficult to solve?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "By hand, it is harder than it looks. The first moves are easy, then corners and edges get cut off, often without you noticing until many moves later. Warnsdorff’s rule and a little practice make it far more manageable, and a computer can build a tour almost instantly."
-   }
+   "name": "Is the Knight’s Tour difficult to solve by hand?",
+   "acceptedAnswer": { "@type": "Answer", "text": "Harder than it looks. The first moves are easy, then corners and edges get cut off, often without you noticing until many moves later. A few habits make it far more manageable; The Knight’s Codex at harpragames.com/knighted/how-to-solve shows them step by step." }
   }
  ]
 }
@@ -96,7 +66,7 @@
   facts, play the game, references. Second pass (designer's review,
   2026-11-17): the description, open vs closed side by side on 6x6, the
   knight's graph on 5x5, Warnsdorff as a heuristic with a worked example
-  (taken from the hero tour), five FAQs (also as FAQPage data: keep the two
+  (taken from the hero tour), two FAQs since 2026-11-30, only what the article does not already answer (also as FAQPage data: keep the two
   in step), the promotion card, and play/pause/step/restart on the hero.
 
   EVERY HISTORICAL OR MATHEMATICAL CLAIM HERE IS SOURCED (list at the foot of
@@ -111,7 +81,10 @@
   paper (1759, printed 1766), the knight's graph and its edge count
   4(n-2)(n-1), Hamiltonian path and cycle, the torus: MathWorld "Knight Graph".
   Content review 2026-11-28 (owner's reviewers). Do not add a claim
-  without a source. The hand-solving tips are game advice, not history.
+  without a source. Practical solving lives in the Codex (/knighted/how-to-solve);
+  this page keeps the theory. The 5x5 claim in the first FAQ (tours start only
+  from the 13 squares of the corners' colour) was checked by exhaustive search,
+  2026-11-30.
 
   THE BOARDS ARE THE APP'S OWN LOOK: indigo pillow tiles with cream move
   numbers, the gold knight, the green Guide me L-arrow (src/whyguide.js), one
@@ -191,6 +164,7 @@
     <p>A closed tour is a loop, so you can start it from any of its 64 squares. Closed tours are harder to find, and some boards have none at all. A 5×5 board has open tours but no closed one, and no board with an odd number of squares can be closed: the knight changes colour on every jump, so a loop needs as many light squares as dark ones.</p>
 
     <h2 id="history">History</h2>
+    <p class="callout">Some of the oldest knight's tours we know of come from India. In the 9th century the Sanskrit poet Rudrata hid one in a poem, and centuries later the scholar Nilakantha recorded whole tours, before Euler made the puzzle famous in Europe.</p>
     <ul class="timeline">
         <li><b>Around 840.</b> Tours appear in early Arabic writing on <i>shatranj</i>, the ancestor of chess. One is credited to al-Adli ar-Rumi, a shatranj master who wrote one of the game's earliest books, and his is a closed tour. It survives in a later manuscript.</li>
         <li><b>9th century, India.</b> The Sanskrit poet Rudrata, in his book on poetics <i>Kavyalankara</i>, wrote verses whose syllables can be read by following a knight's path over half a chessboard. It is one of the earliest known knight's tours.</li>
@@ -212,7 +186,6 @@
     <p>The knight's graph is a happy exception. It has so much regular structure that a tour can be built very quickly, on every square board from 5×5 up and on most rectangular boards big enough to have one, in time that grows only in step with the number of squares, by splitting a big board into small pieces, touring each piece and stitching the pieces together (Conrad and colleagues, 1994; Parberry, 1997).</p>
 
     <h2 id="solving">Solving strategies</h2>
-    <p class="callout">Want to get better at solving by hand? <a href="/knighted/how-to-solve"><strong>The Knight's Codex</strong></a> walks through each habit on a real board.</p>
     <h3>Warnsdorff's rule</h3>
     <p class="callout">Always jump to the square that has the <strong>fewest</strong> onward moves left.</p>
     <p>The idea is to visit the hard-to-reach squares first, while you still can, and leave the well-connected middle for later. Warnsdorff's rule is a <strong>heuristic</strong>: a rule of thumb that usually works, not a guaranteed solution.</p>
@@ -233,14 +206,8 @@
     <p>Try a move. If it leads to a dead end, step back and try another. A computer can do this systematically, but a full board has far too many dead ends to try them all one by one, so backtracking works best combined with a good rule like Warnsdorff's to choose which move to try first.</p>
     <h3>Divide and conquer, and neural networks</h3>
     <p>For very large boards, the fastest methods split the board into smaller rectangles, tour each one and join them up. Researchers have even trained neural networks to find tours (Takefuji and Lee, 1992).</p>
-    <h3>Tips for solving by hand</h3>
-    <ul>
-        <li><b>Work the edges first.</b> Start on an edge or in a corner, and sweep around the rim before heading for the middle.</li>
-        <li><b>Pass through corners.</b> A corner has only two ways in, so the knight must enter by one and leave by the other. When you land next to a corner and its other neighbour is still free, go into the corner next; otherwise it can only be your very last square.</li>
-        <li><b>Count the ways in.</b> Unless the knight can jump to it right now, a square with just one unvisited neighbour can only be your final square, and you can only have one of those.</li>
-        <li><b>Save the middle for last.</b> Central squares are the easiest to get in and out of, so they usually make the best squares to finish on, as long as you don't cut part of the board off.</li>
-        <li><b>Step back further.</b> When you hit a dead end, the mistake is usually several moves back. Undo a few moves, not just one.</li>
-    </ul>
+    <h3>Solving one yourself</h3>
+    <p>For practical habits that make a tour easier by hand, each shown step by step on a small board, read <a href="/knighted/how-to-solve"><strong>The Knight's Codex</strong></a>.</p>
 
     <h2 id="facts">Interesting facts</h2>
     <ul class="tour-facts">
@@ -254,11 +221,8 @@
 
     <section class="faq tour-faq" aria-labelledby="h-faq">
         <h2 id="h-faq">Frequently asked questions</h2>
-        <details><summary>Can a knight visit all 64 squares of a standard chessboard exactly once?</summary><div class="answer"><p>Yes. A route that does it is called a knight’s tour, and a standard 8×8 board has trillions of them. Because closed tours exist, a tour can even start on any square you like. <a href="#the-challenge">More</a></p></div></details>
-        <details><summary>How many possible Knight’s Tours exist on a standard 8×8 chessboard?</summary><div class="answer"><p>It depends on how you count. Counted as loops, with no starting square, there are 26,534,728,821,064 closed tours if each direction counts separately, or 13,267,364,410,532 if a tour and its reverse count as one. Counted from every starting square instead, open and closed tours together, there are 19,591,828,170,979,904, each direction counted separately; on that count every closed loop appears 128 times, once from each of its 64 squares in each direction. In all these figures, a tour that is just another one turned or mirrored still counts as a different tour. <a href="#facts">More</a></p></div></details>
-        <details><summary>What is the difference between an open and a closed Knight’s Tour?</summary><div class="answer"><p>In a closed tour the last square is one knight’s move from the first, so the knight could jump straight back and go round again. In an open tour it cannot. Closed tours are harder to find, and some boards have none at all. <a href="#open-closed">More</a></p></div></details>
-        <details><summary>What is Warnsdorff’s Rule, and how does it help solve a Knight’s Tour?</summary><div class="answer"><p>Published by H. C. von Warnsdorff in 1823, it says: always jump to the square with the fewest onward moves. That visits the hard-to-reach squares before they can be cut off. It is a rule of thumb, not a guarantee, but on a standard board it finds a complete tour remarkably often. <a href="#solving">More</a></p></div></details>
-        <details><summary>Is the Knight’s Tour difficult to solve?</summary><div class="answer"><p>By hand, it is harder than it looks. The first moves are easy, then corners and edges get cut off, often without you noticing until many moves later. Warnsdorff’s rule and a little practice make it far more manageable, and a computer can build a tour almost instantly. <a href="#the-challenge">More</a></p></div></details>
+        <details><summary>Can a knight’s tour start on any square?</summary><div class="answer"><p>On a standard 8×8 board, yes. Closed tours exist, and a closed tour is a loop, so you can join it at any square and go round. On some other boards it matters where you start: a 5×5 board, for example, has tours only from certain squares. <a href="#open-closed">More</a></p></div></details>
+        <details><summary>Is the Knight’s Tour difficult to solve by hand?</summary><div class="answer"><p>Harder than it looks. The first moves are easy, then corners and edges get cut off, often without you noticing until many moves later. A few habits make it far more manageable: <a href="/knighted/how-to-solve">The Knight’s Codex</a> shows them step by step.</p></div></details>
     </section>
 
     <section class="card tour-cta" aria-labelledby="h-try">
