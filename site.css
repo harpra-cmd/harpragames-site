@@ -514,6 +514,15 @@ main { flex: 1; }
 .sw { flex: none; width: 26px; height: 26px; border-radius: 4px; font-size: 12px !important; position: relative; }
 .sw.watch { outline-offset: -3px; }
 .sw-knight { color: #EDC13C; font-size: 18px; line-height: 1; }
+/* THE SAMPLES SIT OUTSIDE ANY BOARD, so every board size that is a share of
+   the board (cqw) is fixed here in pixels, or it falls back to the window:
+   a giant blocked ✕, a round visited tile, a solid green square (owner,
+   2026-11-30). */
+.codex-legend .sw.played { border-radius: 4px; }
+.codex-legend .sw.next { box-shadow: inset 0 0 0 2px #57c785; }
+.codex-legend .sw.blocked::after { font-size: 14px; }
+.codex-legend .sw.watch, .codex-legend .sw.problem, .codex-legend .sw.clue { outline-width: 2px; }
+.codex-legend .sw.missed { outline-offset: -3px; }
 .codex-step { margin-top: var(--s5); scroll-margin-top: 16px; }
 .codex-step h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--s2); }
 .codex-num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--gold-gradient); color: var(--color-ink-on-gold); font: 700 15px/30px var(--font-head); text-align: center; }
