@@ -133,7 +133,7 @@
      { "arrow": ["c3", "e2"], "kind": "bad" }, { "hop": "e2" },
      { "check": "doors", "sq": "d5", "equals": 1 },
      { "mark": "d5", "as": "bad" },
-     { "say": "<span class='r'>The gold square has lost a door.</span> Only one way in is left, so it can only be your last square." } ] },
+     { "say": "<span class='r'>The gold square has lost one of its entry paths.</span> Only one remains, so save it for last!" } ] },
    { "play": [
      { "say": "Instead, take the edge square…" },
      { "arrow": ["a2", "c1"], "kind": "short" }, { "hop": "c1" },
@@ -239,7 +239,7 @@
  },
  "colours": {
   "n": 6, "crop": true, "colours": true,
-  "setup": { "knight": "d1", "clue": { "sq": "e6", "n": 15 } },
+  "setup": { "knight": "d1", "move": 12, "clue": { "sq": "e6", "n": 15 } },
   "steps": [
    { "play": [
      { "check": "colour", "sq": "d1", "is": "light" }, { "check": "colour", "sq": "e6", "is": "light" },

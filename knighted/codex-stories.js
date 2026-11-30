@@ -58,7 +58,15 @@
         host.appendChild(ov);
         var knight = document.createElement('span');
         knight.className = 'kb-knight'; knight.textContent = '♞'; knight.setAttribute('aria-hidden', 'true');
+        /* MOVE NUMBERS, where a story counts moves (setup.move, the colour
+           check): a small number on the knight, and each square it leaves
+           keeps the move it was. */
+        var badge = document.createElement('span');
+        badge.className = 'kb-knight-num';
+        knight.appendChild(badge);
         host.appendChild(knight);
+        var move = null;
+        function setMove(v) { move = v; badge.textContent = v == null ? '' : v; }
 
         var at, history;
         /* cls may hold 'short': take the one-square leg first, so two options that
@@ -92,6 +100,7 @@
             if (!quiet) clearArrows();
             cells[at].classList.remove('door');
             cells[at].classList.add('been');
+            if (move != null) { cells[at].setAttribute('data-num', move); setMove(move + 1); }
             history.push(to);
             put(to);
         }
@@ -110,7 +119,8 @@
         }
         function setup() {
             var su = st.setup;
-            cells.forEach(function (c) { c.className = c.className.replace(/ (been|target|door|blocked|clue|good|bad|marked)\b/g, ''); c.removeAttribute('data-mark'); c.removeAttribute('data-clue'); });
+            cells.forEach(function (c) { c.className = c.className.replace(/ (been|target|door|blocked|clue|good|bad|marked)\b/g, ''); c.removeAttribute('data-mark'); c.removeAttribute('data-clue'); c.removeAttribute('data-num'); });
+            setMove(su.move == null ? null : su.move);
             clearArrows();
             history = [];
             if (su.path) { su.path.forEach(function (nm, j) { var q = idx(nm); history.push(q); if (j < su.path.length - 1) cells[q].classList.add('been'); }); put(idx(su.path[su.path.length - 1]), true); }
