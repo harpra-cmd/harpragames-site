@@ -562,8 +562,19 @@ main { flex: 1; }
 .kb-sq.count.watch { outline-style: dashed; }
 .kb-colours .kb-sq.l { background: rgba(255, 255, 255, 0.3); }
 .kb-colours .kb-sq.d { background: rgba(0, 0, 0, 0.6); }
-.kb-arrow.used { stroke: #e5675c; stroke-dasharray: .14 .1; opacity: .8; }
-.kb-head.used { fill: #e5675c; opacity: .8; }
+/* Arrow kinds: green (default) = a move to make; cream = the move played;
+   red dashed with an ✕ = a way in that is gone; gold = the only way in left. */
+.kb-arrow.move { stroke: #f3e8d2; }
+.kb-head.move { fill: #f3e8d2; }
+.kb-arrow.lost { stroke: #e5675c; stroke-dasharray: .14 .09; }
+.kb-head.lost { fill: #e5675c; }
+.kb-arrow.only { stroke: #EDC13C; }
+.kb-head.only { fill: #EDC13C; }
+.kb-cross { fill: none; stroke: #ff6b5e; stroke-width: .09; stroke-linecap: round; filter: drop-shadow(0 0 1px rgba(0,0,0,.9)); }
+.sw-line { flex: none; width: 26px; height: 26px; }
+.sw-line .kb-arrow { stroke-width: 2.4; }
+.sw-line .kb-arrow.lost { stroke-dasharray: 4 3; }
+.sw-line .kb-cross { stroke-width: 2.2; }
 
 /* ── Motion: subtle, and none for anyone who asks for none ───────────── */
 .fade-up { animation: fade-up 0.8s ease both; }
