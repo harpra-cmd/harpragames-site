@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Knight's Codex: How to Solve the Knight's Tour | Knighted!</title>
-<meta name="description" content="Nine habits that make the Knight's Tour easier, each shown on a small board: the problem, the wrong move and the right move. For Knighted!'s Classic boards and Daily Puzzles.">
+<meta name="description" content="Eight habits that make the Knight's Tour easier, each shown on a small board: the problem, the wrong move and the right move. For Knighted!'s Classic boards and Daily Puzzles.">
 <link rel="canonical" href="https://harpragames.com/knighted/how-to-solve">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harpra Games">
@@ -40,7 +40,7 @@
 <body>
 <!--
   THE KNIGHT'S CODEX: how to solve the Knight's Tour, for players (owner and
-  designer, 2026-11-30). NINE HABITS, EACH ONE SMALL BOARD IN THREE STEPS: 1 the
+  designer, 2026-11-30). EIGHT HABITS, EACH ONE SMALL BOARD IN THREE STEPS: 1 the
   problem, 2 the wrong way (red ✕), 3 the right way (green ✓), with a caption
   that says what to look at. No legend, no coordinates, no move numbers: an
   earlier version had all of those and readers could not follow it.
@@ -49,10 +49,9 @@
   /knighted/codex-stories.js. RUN node scripts/check-codex.mjs BEFORE PUBLISHING:
   it replays every step and fails on any hop that is not a knight move or any
   claim that does not hold (a square's doors, "stuck", "the tour finishes",
-  the colour rule, onward counts, "can't finish", connected groups, and pencil
-  marks obeying the app's rules). Positions were found by search on full
+  the colour rule, onward counts, "can't finish", connected groups). Positions were found by search on full
   boards (edges and step-back 5x5; fewest exits and split 6x6); corners,
-  obstacles, colours and pencil use a corner of the 8x8.
+  obstacles and colours use a corner of the 8x8.
 
   The knight's app claims (Check your path, hold Undo, the green numbers, the
   pencil) are checked against the code: docs/GAME_OVERVIEW.md section 7.
@@ -70,7 +69,7 @@
         <img src="/knighted/knighted-logo.webp" alt="Knighted!" width="200" height="111">
         <p class="eyebrow">Solving strategies</p>
         <h1>The Knight's Codex</h1>
-        <p class="lede">Nine habits that make the Knight’s Tour easier. Each one shows the problem, the wrong move and the right move on a small board.</p>
+        <p class="lede">Eight habits that make the Knight’s Tour easier. Each one shows the problem, the wrong move and the right move on a small board.</p>
     </div>
 
     <section class="story" id="edges">
@@ -119,12 +118,6 @@
         <h2><span class="codex-num">8</span>Daily: check the colours</h2>
         <p class="story-rule">Every knight move lands on the other colour. Use it to see if a checkpoint is still reachable.</p>
         <div class="story-card" data-story="colours"></div>
-    </section>
-
-    <section class="story" id="backwards">
-        <h2><span class="codex-num">9</span>Daily: work backwards with pencil marks</h2>
-        <p class="story-rule">A checkpoint tells you where the knight must be, so it also tells you where it must come from. Pencil in that plan, then follow it.</p>
-        <div class="story-card" data-story="pencil"></div>
     </section>
 
     <section class="story" id="tools">
@@ -1068,127 +1061,6 @@
      },
      {
       "say": "<span class='g'>Dark, light, dark, light:</span> it lands on checkpoint 15 exactly. Check the colour before you commit."
-     }
-    ]
-   }
-  ]
- },
- "pencil": {
-  "n": 5,
-  "crop": true,
-  "setup": {
-   "knight": "b5",
-   "move": 17,
-   "clue": {
-    "sq": "b2",
-    "n": 20
-   },
-   "doors": [
-    "a4",
-    "c4",
-    "d1",
-    "d3"
-   ]
-  },
-  "steps": [
-   {
-    "play": [
-     {
-      "check": "doors",
-      "sq": "b2",
-      "equals": 4
-     },
-     {
-      "say": "At move 17 the knight is three moves from checkpoint 20. Only the four dotted squares can reach it, so move 19 must land on one of them."
-     }
-    ]
-   },
-   {
-    "play": [
-     {
-      "say": "Head straight for it…"
-     },
-     {
-      "arrow": [
-       "b5",
-       "d4"
-      ],
-      "kind": "bad"
-     },
-     {
-      "hop": "d4"
-     },
-     {
-      "arrow": [
-       "d4",
-       "c2"
-      ],
-      "kind": "bad"
-     },
-     {
-      "hop": "c2"
-     },
-     {
-      "check": "isMove",
-      "from": "c2",
-      "to": "b2",
-      "equals": false
-     },
-     {
-      "mark": "b2",
-      "as": "bad"
-     },
-     {
-      "say": "<span class='r'>Move 19 lands right beside the checkpoint</span>, but not on a dotted square, so move 20 can’t reach it."
-     }
-    ]
-   },
-   {
-    "play": [
-     {
-      "say": "Work backwards instead. Pencil 19 on a dotted square you can reach, then 18 on the square before it…"
-     },
-     {
-      "pencil": "d1",
-      "n": 19
-     },
-     {
-      "pencil": "c3",
-      "n": 18
-     },
-     {
-      "arrow": [
-       "b5",
-       "c3"
-      ]
-     },
-     {
-      "hop": "c3"
-     },
-     {
-      "arrow": [
-       "c3",
-       "d1"
-      ]
-     },
-     {
-      "hop": "d1"
-     },
-     {
-      "arrow": [
-       "d1",
-       "b2"
-      ]
-     },
-     {
-      "hop": "b2"
-     },
-     {
-      "mark": "b2",
-      "as": "good"
-     },
-     {
-      "say": "<span class='g'>Follow the pencil marks:</span> 18, 19, and the checkpoint lands exactly. In the app, press and hold an empty square to pencil in a number."
      }
     ]
    }
