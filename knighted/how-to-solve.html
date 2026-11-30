@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Knight's Codex: How to Solve the Knight's Tour | Knighted!</title>
-<meta name="description" content="Six habits that make the Knight's Tour easier, each shown on a small board: the problem, the wrong move and the right move. For Knighted!'s Classic boards and Daily Puzzles.">
+<meta name="description" content="Nine habits that make the Knight's Tour easier, each shown on a small board: the problem, the wrong move and the right move. For Knighted!'s Classic boards and Daily Puzzles.">
 <link rel="canonical" href="https://harpragames.com/knighted/how-to-solve">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harpra Games">
@@ -40,7 +40,7 @@
 <body>
 <!--
   THE KNIGHT'S CODEX: how to solve the Knight's Tour, for players (owner and
-  designer, 2026-11-30). SIX HABITS, EACH ONE SMALL BOARD IN THREE STEPS: 1 the
+  designer, 2026-11-30). NINE HABITS, EACH ONE SMALL BOARD IN THREE STEPS: 1 the
   problem, 2 the wrong way (red ✕), 3 the right way (green ✓), with a caption
   that says what to look at. No legend, no coordinates, no move numbers: an
   earlier version had all of those and readers could not follow it.
@@ -49,8 +49,10 @@
   /knighted/codex-stories.js. RUN node scripts/check-codex.mjs BEFORE PUBLISHING:
   it replays every step and fails on any hop that is not a knight move or any
   claim that does not hold (a square's doors, "stuck", "the tour finishes",
-  the colour rule). The edges and step-back positions were found by search on a
-  full 5x5 board; corners, obstacles and colours use a corner of the 8x8.
+  the colour rule, onward counts, "can't finish", connected groups, and pencil
+  marks obeying the app's rules). Positions were found by search on full
+  boards (edges and step-back 5x5; fewest exits and split 6x6); corners,
+  obstacles, colours and pencil use a corner of the 8x8.
 
   The knight's app claims (Check your path, hold Undo, the green numbers, the
   pencil) are checked against the code: docs/GAME_OVERVIEW.md section 7.
@@ -68,7 +70,7 @@
         <img src="/knighted/knighted-logo.webp" alt="Knighted!" width="200" height="111">
         <p class="eyebrow">Solving strategies</p>
         <h1>The Knight's Codex</h1>
-        <p class="lede">Six habits that make the Knight’s Tour easier. Each one shows the problem, the wrong move and the right move on a small board.</p>
+        <p class="lede">Nine habits that make the Knight’s Tour easier. Each one shows the problem, the wrong move and the right move on a small board.</p>
     </div>
 
     <section class="story" id="edges">
@@ -89,22 +91,40 @@
         <div class="story-card" data-story="doors"></div>
     </section>
 
+    <section class="story" id="fewest">
+        <h2><span class="codex-num">4</span>Fewest ways out first</h2>
+        <p class="story-rule">When you have a choice, jump to the square with the fewest ways onward. It is the one most likely to be cut off.</p>
+        <div class="story-card" data-story="fewest"></div>
+    </section>
+
     <section class="story" id="obstacles">
-        <h2><span class="codex-num">4</span>Obstacles make new corners</h2>
+        <h2><span class="codex-num">5</span>Obstacles make new corners</h2>
         <p class="story-rule">A blocked square takes a door away from the squares around it.</p>
         <div class="story-card" data-story="obstacles"></div>
     </section>
 
+    <section class="story" id="split">
+        <h2><span class="codex-num">6</span>Don’t split the board</h2>
+        <p class="story-rule">Keep the empty squares joined together. If they split into two groups, the knight can visit one but never get back to the other.</p>
+        <div class="story-card" data-story="split"></div>
+    </section>
+
     <section class="story" id="step-back">
-        <h2><span class="codex-num">5</span>Step back further</h2>
+        <h2><span class="codex-num">7</span>Step back further</h2>
         <p class="story-rule">When you hit a dead end, the real mistake is usually several moves back.</p>
         <div class="story-card" data-story="back"></div>
     </section>
 
     <section class="story" id="colours">
-        <h2><span class="codex-num">6</span>Daily: check the colours</h2>
+        <h2><span class="codex-num">8</span>Daily: check the colours</h2>
         <p class="story-rule">Every knight move lands on the other colour. Use it to see if a checkpoint is still reachable.</p>
         <div class="story-card" data-story="colours"></div>
+    </section>
+
+    <section class="story" id="backwards">
+        <h2><span class="codex-num">9</span>Daily: work backwards with pencil marks</h2>
+        <p class="story-rule">A checkpoint tells you where the knight must be, so it also tells you where it must come from. Pencil in that plan, then follow it.</p>
+        <div class="story-card" data-story="pencil"></div>
     </section>
 
     <section class="story" id="tools">
@@ -120,148 +140,1058 @@
 <script type="application/json" id="codex-stories">
 {
  "edges": {
-  "n": 5, "full": true,
-  "setup": { "path": ["b4", "a2"], "target": "d5", "doors": ["c3", "e3"] },
+  "n": 5,
+  "full": true,
+  "setup": {
+   "path": [
+    "b4",
+    "a2"
+   ],
+   "target": "d5",
+   "doors": [
+    "c3",
+    "e3"
+   ]
+  },
   "steps": [
-   { "play": [
-     { "say": "The knight can jump to the edge or to the middle. Watch the gold edge square: it has two doors left (dotted)." },
-     { "ghost": ["a2", "c1"], "kind": "short" }, { "ghost": ["a2", "c3"], "kind": "short" },
-     { "check": "doors", "sq": "d5", "equals": 2 } ] },
-   { "play": [
-     { "say": "Say it takes the middle square…" },
-     { "arrow": ["a2", "c3"], "kind": "bad short" }, { "hop": "c3" },
-     { "say": "…and moves on." },
-     { "arrow": ["c3", "e2"], "kind": "bad" }, { "hop": "e2" },
-     { "check": "doors", "sq": "d5", "equals": 1 },
-     { "mark": "d5", "as": "bad" },
-     { "say": "<span class='r'>The gold square has lost one of its entry paths.</span> Only one remains, so save it for last!" } ] },
-   { "play": [
-     { "say": "Instead, take the edge square…" },
-     { "arrow": ["a2", "c1"], "kind": "short" }, { "hop": "c1" },
-     { "arrow": ["c1", "e2"] }, { "hop": "e2" },
-     { "check": "doors", "sq": "d5", "equals": 2 },
-     { "check": "finishes" },
-     { "mark": "d5", "as": "good" },
-     { "say": "<span class='g'>The gold square still has both doors</span>, and the middle is saved for later, when you need easy squares." } ] }
+   {
+    "play": [
+     {
+      "say": "The knight can jump to the edge or to the middle. Watch the gold edge square: it has two doors left (dotted)."
+     },
+     {
+      "ghost": [
+       "a2",
+       "c1"
+      ],
+      "kind": "short"
+     },
+     {
+      "ghost": [
+       "a2",
+       "c3"
+      ],
+      "kind": "short"
+     },
+     {
+      "check": "doors",
+      "sq": "d5",
+      "equals": 2
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Say it takes the middle square…"
+     },
+     {
+      "arrow": [
+       "a2",
+       "c3"
+      ],
+      "kind": "bad short"
+     },
+     {
+      "hop": "c3"
+     },
+     {
+      "say": "…and moves on."
+     },
+     {
+      "arrow": [
+       "c3",
+       "e2"
+      ],
+      "kind": "bad"
+     },
+     {
+      "hop": "e2"
+     },
+     {
+      "check": "doors",
+      "sq": "d5",
+      "equals": 1
+     },
+     {
+      "mark": "d5",
+      "as": "bad"
+     },
+     {
+      "say": "<span class='r'>The gold square has lost one of its entry paths.</span> Only one remains, so save it for last!"
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Instead, take the edge square…"
+     },
+     {
+      "arrow": [
+       "a2",
+       "c1"
+      ],
+      "kind": "short"
+     },
+     {
+      "hop": "c1"
+     },
+     {
+      "arrow": [
+       "c1",
+       "e2"
+      ]
+     },
+     {
+      "hop": "e2"
+     },
+     {
+      "check": "doors",
+      "sq": "d5",
+      "equals": 2
+     },
+     {
+      "check": "finishes"
+     },
+     {
+      "mark": "d5",
+      "as": "good"
+     },
+     {
+      "say": "<span class='g'>The gold square still has both doors</span>, and the middle is saved for later, when you need easy squares."
+     }
+    ]
+   }
   ]
  },
  "corners": {
-  "n": 4, "crop": true,
-  "setup": { "knight": "b3", "target": "a1", "doors": ["b3", "c2"] },
+  "n": 4,
+  "crop": true,
+  "setup": {
+   "knight": "b3",
+   "target": "a1",
+   "doors": [
+    "b3",
+    "c2"
+   ]
+  },
   "steps": [
-   { "play": [
-     { "say": "The knight is on one of the corner’s two doors (dotted). It can go <b>into the corner</b>, or <b>jump away</b>. Which is better?" },
-     { "ghost": ["b3", "a1"] }, { "ghost": ["b3", "d4"] },
-     { "check": "doors", "sq": "a1", "equals": 1, "note": "b3 is the knight's own square; c2 is the other door" } ] },
-   { "play": [
-     { "say": "Say it jumps away…" },
-     { "arrow": ["b3", "d4"], "kind": "bad" }, { "hop": "d4" },
-     { "check": "doors", "sq": "a1", "equals": 1 },
-     { "mark": "a1", "as": "bad" },
-     { "say": "<span class='r'>The corner just lost a door.</span> It still has one way in, but no way out, so it can only be your <b>last</b> square." } ] },
-   { "play": [
-     { "say": "Instead, go into the corner…" },
-     { "arrow": ["b3", "a1"] }, { "hop": "a1" },
-     { "say": "…and straight out through the other door." },
-     { "arrow": ["a1", "c2"] }, { "hop": "c2" },
-     { "mark": "a1", "as": "good" },
-     { "say": "<span class='g'>Corner done.</span> In through one door, out through the other, and the tour carries on." } ] }
+   {
+    "play": [
+     {
+      "say": "The knight is on one of the corner’s two doors (dotted). It can go <b>into the corner</b>, or <b>jump away</b>. Which is better?"
+     },
+     {
+      "ghost": [
+       "b3",
+       "a1"
+      ]
+     },
+     {
+      "ghost": [
+       "b3",
+       "d4"
+      ]
+     },
+     {
+      "check": "doors",
+      "sq": "a1",
+      "equals": 1,
+      "note": "b3 is the knight's own square; c2 is the other door"
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Say it jumps away…"
+     },
+     {
+      "arrow": [
+       "b3",
+       "d4"
+      ],
+      "kind": "bad"
+     },
+     {
+      "hop": "d4"
+     },
+     {
+      "check": "doors",
+      "sq": "a1",
+      "equals": 1
+     },
+     {
+      "mark": "a1",
+      "as": "bad"
+     },
+     {
+      "say": "<span class='r'>The corner just lost a door.</span> It still has one way in, but no way out, so it can only be your <b>last</b> square."
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Instead, go into the corner…"
+     },
+     {
+      "arrow": [
+       "b3",
+       "a1"
+      ]
+     },
+     {
+      "hop": "a1"
+     },
+     {
+      "say": "…and straight out through the other door."
+     },
+     {
+      "arrow": [
+       "a1",
+       "c2"
+      ]
+     },
+     {
+      "hop": "c2"
+     },
+     {
+      "mark": "a1",
+      "as": "good"
+     },
+     {
+      "say": "<span class='g'>Corner done.</span> In through one door, out through the other, and the tour carries on."
+     }
+    ]
+   }
   ]
  },
  "doors": {
-  "n": 5, "full": true,
-  "setup": { "knight": "c2", "been": ["b1", "c4"], "target": "a3", "doors": ["c2", "b5"] },
+  "n": 5,
+  "full": true,
+  "setup": {
+   "knight": "c2",
+   "been": [
+    "b1",
+    "c4"
+   ],
+   "target": "a3",
+   "doors": [
+    "c2",
+    "b5"
+   ]
+  },
   "steps": [
-   { "play": [
-     { "say": "This edge square (gold) normally has four doors. Two are used already (blue), so only two are left (dotted), and the knight is on one of them. It has become a corner." },
-     { "ghost": ["c2", "a3"] }, { "ghost": ["c2", "e3"] },
-     { "check": "doors", "sq": "a3", "equals": 1, "note": "plus the knight's own square c2" } ] },
-   { "play": [
-     { "say": "Say the knight jumps away…" },
-     { "arrow": ["c2", "e3"], "kind": "bad" }, { "hop": "e3" },
-     { "check": "doors", "sq": "a3", "equals": 1 },
-     { "mark": "a3", "as": "bad" },
-     { "say": "<span class='r'>The gold square is down to one door.</span> Like a stranded corner, it can only be your last square." } ] },
-   { "play": [
-     { "say": "Instead, pass through it like a corner…" },
-     { "arrow": ["c2", "a3"] }, { "hop": "a3" },
-     { "arrow": ["a3", "b5"] }, { "hop": "b5" },
-     { "mark": "a3", "as": "good" },
-     { "say": "<span class='g'>Done.</span> In through one door, out through the other." } ] }
+   {
+    "play": [
+     {
+      "say": "This edge square (gold) normally has four doors. Two are used already (blue), so only two are left (dotted), and the knight is on one of them. It has become a corner."
+     },
+     {
+      "ghost": [
+       "c2",
+       "a3"
+      ]
+     },
+     {
+      "ghost": [
+       "c2",
+       "e3"
+      ]
+     },
+     {
+      "check": "doors",
+      "sq": "a3",
+      "equals": 1,
+      "note": "plus the knight's own square c2"
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Say the knight jumps away…"
+     },
+     {
+      "arrow": [
+       "c2",
+       "e3"
+      ],
+      "kind": "bad"
+     },
+     {
+      "hop": "e3"
+     },
+     {
+      "check": "doors",
+      "sq": "a3",
+      "equals": 1
+     },
+     {
+      "mark": "a3",
+      "as": "bad"
+     },
+     {
+      "say": "<span class='r'>The gold square is down to one door.</span> Like a stranded corner, it can only be your last square."
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Instead, pass through it like a corner…"
+     },
+     {
+      "arrow": [
+       "c2",
+       "a3"
+      ]
+     },
+     {
+      "hop": "a3"
+     },
+     {
+      "arrow": [
+       "a3",
+       "b5"
+      ]
+     },
+     {
+      "hop": "b5"
+     },
+     {
+      "mark": "a3",
+      "as": "good"
+     },
+     {
+      "say": "<span class='g'>Done.</span> In through one door, out through the other."
+     }
+    ]
+   }
+  ]
+ },
+ "fewest": {
+  "n": 6,
+  "full": true,
+  "setup": {
+   "path": [
+    "d1",
+    "c3",
+    "d5",
+    "b6",
+    "c4",
+    "b2"
+   ]
+  },
+  "steps": [
+   {
+    "play": [
+     {
+      "say": "The knight can jump to either green square. The numbers show how many ways onward each one has: <b>1</b> or <b>7</b>. Which first?"
+     },
+     {
+      "ghost": [
+       "b2",
+       "a4"
+      ]
+     },
+     {
+      "ghost": [
+       "b2",
+       "d3"
+      ]
+     },
+     {
+      "count": "a4",
+      "n": 1
+     },
+     {
+      "count": "d3",
+      "n": 7
+     },
+     {
+      "check": "onward",
+      "sq": "a4",
+      "equals": 1
+     },
+     {
+      "check": "onward",
+      "sq": "d3",
+      "equals": 7
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Say it takes the roomy square, the 7…"
+     },
+     {
+      "arrow": [
+       "b2",
+       "d3"
+      ],
+      "kind": "bad"
+     },
+     {
+      "hop": "d3"
+     },
+     {
+      "check": "doors",
+      "sq": "a4",
+      "equals": 1
+     },
+     {
+      "check": "cannotFinish"
+     },
+     {
+      "mark": "a4",
+      "as": "bad"
+     },
+     {
+      "say": "<span class='r'>The square with one way out is stranded.</span> Only one way in is left, and now the tour can’t be finished."
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Instead, take the square with the fewest ways onward…"
+     },
+     {
+      "arrow": [
+       "b2",
+       "a4"
+      ]
+     },
+     {
+      "hop": "a4"
+     },
+     {
+      "arrow": [
+       "a4",
+       "c5"
+      ]
+     },
+     {
+      "hop": "c5"
+     },
+     {
+      "check": "finishes"
+     },
+     {
+      "mark": "a4",
+      "as": "good"
+     },
+     {
+      "say": "<span class='g'>Fewest first.</span> The hard square is done while it still can be, and the 7 is saved for later. This is Warnsdorff’s rule, from 1823."
+     }
+    ]
+   }
   ]
  },
  "obstacles": {
-  "n": 4, "crop": true,
-  "setup": { "knight": "a3", "blocked": ["d2"], "target": "b1", "doors": ["a3", "c3"] },
+  "n": 4,
+  "crop": true,
+  "setup": {
+   "knight": "a3",
+   "blocked": [
+    "d2"
+   ],
+   "target": "b1",
+   "doors": [
+    "a3",
+    "c3"
+   ]
+  },
   "steps": [
-   { "play": [
-     { "say": "This square (gold) usually has three doors. One is blocked (✕), so only two are left (dotted), just like a corner." },
-     { "ghost": ["a3", "b1"] }, { "ghost": ["a3", "c4"] },
-     { "check": "doors", "sq": "b1", "equals": 1, "note": "plus the knight's own square a3" } ] },
-   { "play": [
-     { "say": "Say the knight jumps away…" },
-     { "arrow": ["a3", "c4"], "kind": "bad" }, { "hop": "c4" },
-     { "check": "doors", "sq": "b1", "equals": 1 },
-     { "mark": "b1", "as": "bad" },
-     { "say": "<span class='r'>The gold square is down to one door</span>, so it can only be your last square." } ] },
-   { "play": [
-     { "say": "Instead, treat it as a corner…" },
-     { "arrow": ["a3", "b1"] }, { "hop": "b1" },
-     { "arrow": ["b1", "c3"] }, { "hop": "c3" },
-     { "mark": "b1", "as": "good" },
-     { "say": "<span class='g'>Done.</span> The blocked square made a new corner, and you passed straight through it." } ] }
+   {
+    "play": [
+     {
+      "say": "This square (gold) usually has three doors. One is blocked (✕), so only two are left (dotted), just like a corner."
+     },
+     {
+      "ghost": [
+       "a3",
+       "b1"
+      ]
+     },
+     {
+      "ghost": [
+       "a3",
+       "c4"
+      ]
+     },
+     {
+      "check": "doors",
+      "sq": "b1",
+      "equals": 1,
+      "note": "plus the knight's own square a3"
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Say the knight jumps away…"
+     },
+     {
+      "arrow": [
+       "a3",
+       "c4"
+      ],
+      "kind": "bad"
+     },
+     {
+      "hop": "c4"
+     },
+     {
+      "check": "doors",
+      "sq": "b1",
+      "equals": 1
+     },
+     {
+      "mark": "b1",
+      "as": "bad"
+     },
+     {
+      "say": "<span class='r'>The gold square is down to one door</span>, so it can only be your last square."
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Instead, treat it as a corner…"
+     },
+     {
+      "arrow": [
+       "a3",
+       "b1"
+      ]
+     },
+     {
+      "hop": "b1"
+     },
+     {
+      "arrow": [
+       "b1",
+       "c3"
+      ]
+     },
+     {
+      "hop": "c3"
+     },
+     {
+      "mark": "b1",
+      "as": "good"
+     },
+     {
+      "say": "<span class='g'>Done.</span> The blocked square made a new corner, and you passed straight through it."
+     }
+    ]
+   }
+  ]
+ },
+ "split": {
+  "n": 6,
+  "full": true,
+  "setup": {
+   "path": [
+    "a6",
+    "b4",
+    "a2",
+    "c1",
+    "b3",
+    "a1",
+    "c2",
+    "e1",
+    "f3",
+    "e5",
+    "c4",
+    "a3",
+    "b1",
+    "d2",
+    "f1",
+    "e3",
+    "f5"
+   ]
+  },
+  "steps": [
+   {
+    "play": [
+     {
+      "check": "groups",
+      "equals": 1
+     },
+     {
+      "say": "Every empty square is still joined to the others by knight moves. The knight has two moves. Which keeps it that way?"
+     },
+     {
+      "ghost": [
+       "f5",
+       "d4"
+      ]
+     },
+     {
+      "ghost": [
+       "f5",
+       "d6"
+      ]
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Say it jumps into the middle…"
+     },
+     {
+      "arrow": [
+       "f5",
+       "d4"
+      ],
+      "kind": "bad"
+     },
+     {
+      "hop": "d4"
+     },
+     {
+      "check": "groups",
+      "equals": 2
+     },
+     {
+      "check": "cannotFinish"
+     },
+     {
+      "mark": "c6",
+      "as": "pocket"
+     },
+     {
+      "mark": "a5",
+      "as": "pocket"
+     },
+     {
+      "say": "<span class='r'>The empty squares have split in two.</span> These two (red) are cut off from the rest: the knight can visit them or the others, never both."
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Instead, keep them joined…"
+     },
+     {
+      "arrow": [
+       "f5",
+       "d6"
+      ]
+     },
+     {
+      "hop": "d6"
+     },
+     {
+      "check": "groups",
+      "equals": 1
+     },
+     {
+      "check": "finishes"
+     },
+     {
+      "mark": "c6",
+      "as": "good"
+     },
+     {
+      "mark": "a5",
+      "as": "good"
+     },
+     {
+      "say": "<span class='g'>Still one group.</span> Every empty square can be reached, and the tour can be finished."
+     }
+    ]
+   }
   ]
  },
  "back": {
-  "n": 5, "full": true,
-  "setup": { "path": ["a1", "b3", "d2", "c4", "e3", "c2", "b4", "d3", "c1", "e2", "c3", "a4", "b2", "d1"] },
+  "n": 5,
+  "full": true,
+  "setup": {
+   "path": [
+    "a1",
+    "b3",
+    "d2",
+    "c4",
+    "e3",
+    "c2",
+    "b4",
+    "d3",
+    "c1",
+    "e2",
+    "c3",
+    "a4",
+    "b2",
+    "d1"
+   ]
+  },
   "steps": [
-   { "play": [
-     { "check": "stuck" },
-     { "mark": "d1", "as": "bad", "keep": true },
-     { "say": "<span class='r'>Stuck.</span> After 14 moves the knight has nowhere to go, with squares still empty." } ] },
-   { "play": [
-     { "mark": "d1", "as": "bad", "keep": true },
-     { "say": "Undo one move…" },
-     { "undo": 1 },
-     { "check": "noOptions", "except": "d1" },
-     { "mark": "b2", "as": "bad", "keep": true },
-     { "say": "<span class='r'>Still stuck:</span> the only move from here leads straight back to the same dead end. The mistake is further back." } ] },
-   { "play": [
-     { "say": "Go back to move 3, before the wrong turn…" },
-     { "undo": 11, "fast": true },
-     { "arrow": ["d2", "b1"] }, { "hop": "b1" },
-     { "say": "…and take a different square. Now the tour can be finished:" },
-     { "tour": ["a3", "b5", "d4", "e2", "c1", "a2", "b4", "d5", "c3", "e4", "c5", "a4", "b2", "d1", "e3", "c2", "e1", "d3", "e5", "c4", "a5"] },
-     { "check": "complete" },
-     { "mark": "a5", "as": "good" },
-     { "say": "<span class='g'>All 25 squares.</span> The fix was 11 moves back, not 1." } ] }
+   {
+    "play": [
+     {
+      "check": "stuck"
+     },
+     {
+      "mark": "d1",
+      "as": "bad",
+      "keep": true
+     },
+     {
+      "say": "<span class='r'>Stuck.</span> After 14 moves the knight has nowhere to go, with squares still empty."
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "mark": "d1",
+      "as": "bad",
+      "keep": true
+     },
+     {
+      "say": "Undo one move…"
+     },
+     {
+      "undo": 1
+     },
+     {
+      "check": "noOptions",
+      "except": "d1"
+     },
+     {
+      "mark": "b2",
+      "as": "bad",
+      "keep": true
+     },
+     {
+      "say": "<span class='r'>Still stuck:</span> the only move from here leads straight back to the same dead end. The mistake is further back."
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Go back to move 3, before the wrong turn…"
+     },
+     {
+      "undo": 11,
+      "fast": true
+     },
+     {
+      "arrow": [
+       "d2",
+       "b1"
+      ]
+     },
+     {
+      "hop": "b1"
+     },
+     {
+      "say": "…and take a different square. Now the tour can be finished:"
+     },
+     {
+      "tour": [
+       "a3",
+       "b5",
+       "d4",
+       "e2",
+       "c1",
+       "a2",
+       "b4",
+       "d5",
+       "c3",
+       "e4",
+       "c5",
+       "a4",
+       "b2",
+       "d1",
+       "e3",
+       "c2",
+       "e1",
+       "d3",
+       "e5",
+       "c4",
+       "a5"
+      ]
+     },
+     {
+      "check": "complete"
+     },
+     {
+      "mark": "a5",
+      "as": "good"
+     },
+     {
+      "say": "<span class='g'>All 25 squares.</span> The fix was 11 moves back, not 1."
+     }
+    ]
+   }
   ]
  },
  "colours": {
-  "n": 6, "crop": true, "colours": true,
-  "setup": { "knight": "d1", "move": 12, "clue": { "sq": "e6", "n": 15 } },
+  "n": 6,
+  "crop": true,
+  "colours": true,
+  "setup": {
+   "knight": "d1",
+   "move": 12,
+   "clue": {
+    "sq": "e6",
+    "n": 15
+   }
+  },
   "steps": [
-   { "play": [
-     { "check": "colour", "sq": "d1", "is": "light" }, { "check": "colour", "sq": "e6", "is": "light" },
-     { "say": "At move 12 the knight is on a <b>light</b> square. Checkpoint 15 is also on a light square, three moves away. Can it get there?" } ] },
-   { "play": [
-     { "say": "Try it: three moves…" },
-     { "arrow": ["d1", "e3"], "kind": "bad" }, { "hop": "e3" },
-     { "arrow": ["e3", "d5"], "kind": "bad" }, { "hop": "d5" },
-     { "arrow": ["d5", "f6"], "kind": "bad" }, { "hop": "f6" },
-     { "check": "colour", "sq": "f6", "is": "dark" },
-     { "check": "reach3", "from": "d1", "to": "e6", "possible": false },
-     { "mark": "e6", "as": "bad", "keep": true },
-     { "say": "<span class='r'>It can’t.</span> Light, dark, light, <b>dark</b>: three moves always end on the other colour, never on the light checkpoint." } ] },
-   { "play": [
-     { "say": "If move 12 lands on a <b>dark</b> square instead…", "knight": "c1" },
-     { "arrow": ["c1", "d3"] }, { "hop": "d3" },
-     { "arrow": ["d3", "f4"] }, { "hop": "f4" },
-     { "arrow": ["f4", "e6"] }, { "hop": "e6" },
-     { "check": "colour", "sq": "c1", "is": "dark" },
-     { "mark": "e6", "as": "good" },
-     { "say": "<span class='g'>Dark, light, dark, light:</span> it lands on checkpoint 15 exactly. Check the colour before you commit." } ] }
+   {
+    "play": [
+     {
+      "check": "colour",
+      "sq": "d1",
+      "is": "light"
+     },
+     {
+      "check": "colour",
+      "sq": "e6",
+      "is": "light"
+     },
+     {
+      "say": "At move 12 the knight is on a <b>light</b> square. Checkpoint 15 is also on a light square, three moves away. Can it get there?"
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Try it: three moves…"
+     },
+     {
+      "arrow": [
+       "d1",
+       "e3"
+      ],
+      "kind": "bad"
+     },
+     {
+      "hop": "e3"
+     },
+     {
+      "arrow": [
+       "e3",
+       "d5"
+      ],
+      "kind": "bad"
+     },
+     {
+      "hop": "d5"
+     },
+     {
+      "arrow": [
+       "d5",
+       "f6"
+      ],
+      "kind": "bad"
+     },
+     {
+      "hop": "f6"
+     },
+     {
+      "check": "colour",
+      "sq": "f6",
+      "is": "dark"
+     },
+     {
+      "check": "reach3",
+      "from": "d1",
+      "to": "e6",
+      "possible": false
+     },
+     {
+      "mark": "e6",
+      "as": "bad",
+      "keep": true
+     },
+     {
+      "say": "<span class='r'>It can’t.</span> Light, dark, light, <b>dark</b>: three moves always end on the other colour, never on the light checkpoint."
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "If move 12 lands on a <b>dark</b> square instead…",
+      "knight": "c1"
+     },
+     {
+      "arrow": [
+       "c1",
+       "d3"
+      ]
+     },
+     {
+      "hop": "d3"
+     },
+     {
+      "arrow": [
+       "d3",
+       "f4"
+      ]
+     },
+     {
+      "hop": "f4"
+     },
+     {
+      "arrow": [
+       "f4",
+       "e6"
+      ]
+     },
+     {
+      "hop": "e6"
+     },
+     {
+      "check": "colour",
+      "sq": "c1",
+      "is": "dark"
+     },
+     {
+      "mark": "e6",
+      "as": "good"
+     },
+     {
+      "say": "<span class='g'>Dark, light, dark, light:</span> it lands on checkpoint 15 exactly. Check the colour before you commit."
+     }
+    ]
+   }
+  ]
+ },
+ "pencil": {
+  "n": 5,
+  "crop": true,
+  "setup": {
+   "knight": "b5",
+   "move": 17,
+   "clue": {
+    "sq": "b2",
+    "n": 20
+   },
+   "doors": [
+    "a4",
+    "c4",
+    "d1",
+    "d3"
+   ]
+  },
+  "steps": [
+   {
+    "play": [
+     {
+      "check": "doors",
+      "sq": "b2",
+      "equals": 4
+     },
+     {
+      "say": "At move 17 the knight is three moves from checkpoint 20. Only the four dotted squares can reach it, so move 19 must land on one of them."
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Head straight for it…"
+     },
+     {
+      "arrow": [
+       "b5",
+       "d4"
+      ],
+      "kind": "bad"
+     },
+     {
+      "hop": "d4"
+     },
+     {
+      "arrow": [
+       "d4",
+       "c2"
+      ],
+      "kind": "bad"
+     },
+     {
+      "hop": "c2"
+     },
+     {
+      "check": "isMove",
+      "from": "c2",
+      "to": "b2",
+      "equals": false
+     },
+     {
+      "mark": "b2",
+      "as": "bad"
+     },
+     {
+      "say": "<span class='r'>Move 19 lands right beside the checkpoint</span>, but not on a dotted square, so move 20 can’t reach it."
+     }
+    ]
+   },
+   {
+    "play": [
+     {
+      "say": "Work backwards instead. Pencil 19 on a dotted square you can reach, then 18 on the square before it…"
+     },
+     {
+      "pencil": "d1",
+      "n": 19
+     },
+     {
+      "pencil": "c3",
+      "n": 18
+     },
+     {
+      "arrow": [
+       "b5",
+       "c3"
+      ]
+     },
+     {
+      "hop": "c3"
+     },
+     {
+      "arrow": [
+       "c3",
+       "d1"
+      ]
+     },
+     {
+      "hop": "d1"
+     },
+     {
+      "arrow": [
+       "d1",
+       "b2"
+      ]
+     },
+     {
+      "hop": "b2"
+     },
+     {
+      "mark": "b2",
+      "as": "good"
+     },
+     {
+      "say": "<span class='g'>Follow the pencil marks:</span> 18, 19, and the checkpoint lands exactly. In the app, press and hold an empty square to pencil in a number."
+     }
+    ]
+   }
   ]
  }
 }

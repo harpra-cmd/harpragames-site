@@ -3,6 +3,9 @@ The fonts in this folder are used under the SIL Open Font License, Version 1.1.
 Allura:
 Copyright 2010 The Allura Project Authors (https://github.com/googlefonts/allura)
 
+Caveat:
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
 Cinzel:
 Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
 

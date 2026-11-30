@@ -112,14 +112,21 @@
             cells[back].classList.remove('been');
             put(back);
         }
+        /* as: 'good' (green ✓), 'bad' (red ✕), or 'pocket' (a red outline, no
+           mark: one of a group of squares the knight has cut off). */
         function mark(sq, as) {
-            cells[sq].classList.remove('good', 'bad');
+            cells[sq].classList.remove('good', 'bad', 'pocket');
+            if (as === 'pocket') { cells[sq].classList.add('pocket'); return; }
             cells[sq].classList.add(as, 'marked');
             cells[sq].setAttribute('data-mark', as === 'good' ? '✓' : '✕');
         }
+        /* How many moves onward a square has (the fewest-exits habit). */
+        function count(sq, n) { cells[sq].setAttribute('data-count', n); cells[sq].classList.add('option'); }
+        /* A pencil mark, as the app writes one: a small handwritten number. */
+        function pencil(sq, n) { cells[sq].setAttribute('data-pencil', n); }
         function setup() {
             var su = st.setup;
-            cells.forEach(function (c) { c.className = c.className.replace(/ (been|target|door|blocked|clue|good|bad|marked)\b/g, ''); c.removeAttribute('data-mark'); c.removeAttribute('data-clue'); c.removeAttribute('data-num'); });
+            cells.forEach(function (c) { c.className = c.className.replace(/ (been|target|door|blocked|clue|good|bad|marked)\b/g, ''); c.removeAttribute('data-mark'); c.removeAttribute('data-clue'); c.removeAttribute('data-num'); c.removeAttribute('data-count'); c.removeAttribute('data-pencil'); c.classList.remove('pocket', 'option'); });
             setMove(su.move == null ? null : su.move);
             clearArrows();
             history = [];
@@ -147,6 +154,8 @@
                 else if (a.arrow) out.push([DELAY.arrow, function () { arrow(idx(a.arrow[0]), idx(a.arrow[1]), a.kind || ''); }]);
                 else if (a.hop) out.push([DELAY.hop, function () { hop(idx(a.hop)); }]);
                 else if (a.mark) out.push([DELAY.mark, function () { mark(idx(a.mark), a.as); }]);
+                else if (a.count) out.push([0, function () { count(idx(a.count), a.n); }]);
+                else if (a.pencil) out.push([700, function () { pencil(idx(a.pencil), a.n); }]);
                 else if (a.undo) { for (var j = 0; j < a.undo; j++) out.push([j === 0 ? 500 : (a.fast ? 140 : 320), undo]); }
                 else if (a.tour) a.tour.forEach(function (nm, j) { out.push([j === 0 ? 700 : 230, function () { hop(idx(nm), true); }]); });
                 else if (a.wait) out.push([a.wait, function () {}]);

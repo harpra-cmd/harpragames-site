@@ -11,6 +11,8 @@
 @font-face { font-family: 'Inter';  src: url('/fonts/inter-400-normal-latin.woff2') format('woff2');  font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Inter';  src: url('/fonts/inter-600-normal-latin.woff2') format('woff2');  font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Outfit'; src: url('/fonts/outfit-500-normal-latin.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+/* Caveat: the app's pencil marks (the Codex's work-backwards story), as the app writes them. */
+@font-face { font-family: 'Caveat'; src: url('/fonts/caveat-700-normal-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Outfit'; src: url('/fonts/outfit-600-normal-latin.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Cinzel'; src: url('/fonts/cinzel-700-normal-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Allura'; src: url('/fonts/allura-400-normal-latin.woff2') format('woff2'); font-weight: 400; font-display: swap; }  /* the app's script captions */
@@ -531,6 +533,13 @@ main { flex: 1; }
 .story-board .kb-sq.door { outline: 3px dotted #EDC13C; outline-offset: -6px; }
 .story-board .kb-sq.been { background: #484CD8; border-radius: 6px; outline: none; box-shadow: inset 0 0 0 2px #121a2e; }
 .story-board .kb-sq.marked.under::after { opacity: 0; }
+/* Onward-move counts (fewest exits): a big green number on the square. A pencil
+   mark: the app's small handwritten number in the corner (Caveat, its ink). A
+   cut-off group (don't split): a red outline. */
+.story-board .kb-sq[data-count]::before { content: attr(data-count); color: #8fe0b0; font: 700 calc(42cqw / var(--n, 8))/1 var(--font-head); }
+.story-board .kb-sq[data-pencil]::after { content: attr(data-pencil); position: absolute; right: 8%; bottom: 4%; color: #a9b4c9; font: 700 calc(30cqw / var(--n, 8))/1 'Caveat', cursive; }
+.story-board .kb-sq.option { box-shadow: inset 0 0 0 3px #57c785; background: rgba(87,199,133,.18); }
+.story-board .kb-sq.pocket { box-shadow: inset 0 0 0 4px #e5675c; background: rgba(229,103,92,.3); }
 /* Move numbers (the colour check): small on the knight, and on each square it left. */
 .kb-knight-num { position: absolute; right: 4%; bottom: 2%; font: 800 calc(30cqw / var(--n, 8))/1 var(--font-body); color: #fff2c4; text-shadow: 0 1px 2px rgba(0,0,0,.95); }
 .kb-knight-num:empty { display: none; }
