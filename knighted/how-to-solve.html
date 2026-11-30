@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Knight's Codex: How to Solve the Knight's Tour | Knighted!</title>
-<meta name="description" content="How to solve the Knight's Tour by hand: five habits that work, Warnsdorff's rule step by step, and tips for Knighted!'s Classic boards and Daily Puzzles.">
+<meta name="description" content="Six habits that make the Knight's Tour easier, each shown on a small board: the problem, the wrong move and the right move. For Knighted!'s Classic boards and Daily Puzzles.">
 <link rel="canonical" href="https://harpragames.com/knighted/how-to-solve">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Harpra Games">
@@ -39,40 +39,21 @@
 </head>
 <body>
 <!--
-  THE KNIGHT'S CODEX -- how to solve the Knight's Tour, for players (owner,
-  2026-11-30: testers asked how to get better, especially at Classic, and the
-  strategies sat seventh on the long Knight's Tour page, behind the history and
-  the maths, with the hand-solving tips last). This page is the one place for
-  them, in the order a player needs them, and the app links straight here
-  (How to play, and the Guide).
+  THE KNIGHT'S CODEX: how to solve the Knight's Tour, for players (owner and
+  designer, 2026-11-30). SIX HABITS, EACH ONE SMALL BOARD IN THREE STEPS: 1 the
+  problem, 2 the wrong way (red ✕), 3 the right way (green ✓), with a caption
+  that says what to look at. No legend, no coordinates, no move numbers: an
+  earlier version had all of those and readers could not follow it.
 
-  WHAT THE APP DOES IS CHECKED AGAINST THE CODE: the green numbers are the move
-  number each legal square would be (board.js, Settings -> Next Move Hints);
-  hold Undo or Redo to step quickly (the Guide's Fast Undo/Redo tile); Hint ->
-  Check your path, Guide me, Show me and their costs (docs/GAME_OVERVIEW.md
-  section 7: two free checks a game, Guide me and Show me an ad each for free
-  players, nothing for Premium); help never counts as a win; press and hold an
-  empty Daily square to pencil a guess or reveal a clue. The knight changes
-  square colour on every move: a fact of the board, so it needs no source.
-  Warnsdorff (1823) is sourced on the Knight's Tour page. The worked board is
-  copied from that page: change both together.
+  The stories are the JSON block near the end (id="codex-stories"), played by
+  /knighted/codex-stories.js. RUN node scripts/check-codex.mjs BEFORE PUBLISHING:
+  it replays every step and fails on any hop that is not a knight move or any
+  claim that does not hold (a square's doors, "stuck", "the tour finishes",
+  the colour rule). The edges and step-back positions were found by search on a
+  full 5x5 board; corners, obstacles and colours use a corner of the 8x8.
 
-  EXAMPLE-DRIVEN, EVERY CLAIM CHECKED (designer, 2026-11-30): each concept is
-  the idea in a line, a real example with actual squares and move numbers, and
-  boards that show exactly that, with before/after pairs where one picture is
-  not enough. One meaning per colour, given in the legend. Every board and
-  number was computed by a script that also checks each claim the text makes
-  (legal moves, onward-move counts, "can still finish" by exhaustive search,
-  the 14 and 6 of the obstacle example, the colour parity, the 4 squares that
-  reach e5) and refuses to write the page if one fails.
-
-  THE CORNER TIP WAS WRONG BEFORE (found by that check): entering a corner
-  through its last free way in leaves the knight stuck there. A corner is
-  passed through, in by one neighbour and out by the other; habit 2 and the
-  Knight's Tour page now say so.
-
-  The page was generated once; edit this file directly now, and recompute any
-  board you change.
+  The knight's app claims (Check your path, hold Undo, the green numbers, the
+  pencil) are checked against the code: docs/GAME_OVERVIEW.md section 7.
 -->
 <header class="site-header">
     <div class="wrap">
@@ -86,108 +67,204 @@
     <div class="doc-head">
         <p class="eyebrow">Solving strategies</p>
         <h1>The Knight's Codex</h1>
-        <p class="lede">How to think through a Knight’s Tour, one habit at a time, each shown on a real board.</p>
+        <p class="lede">Six habits that make the Knight’s Tour easier. Each one shows the problem, the wrong move and the right move on a small board.</p>
     </div>
 
-    <nav class="codex-toc" aria-label="On this page">
-        <a href="#edges">Edges</a><a href="#corners">Corners</a><a href="#ways-in">Ways in</a><a href="#middle">Middle</a><a href="#rule">The rule</a><a href="#step-back">Step back</a><a href="#classic">Obstacles</a><a href="#colours">Colours</a><a href="#backwards">Backwards</a>
-    </nav>
-
-    <section class="codex-legend-box" aria-label="How to read the boards">
-        <p class="codex-legend-title">How to read the boards</p>
-        <ul class="codex-legend">
-            <li><span class="sw kb-sq l played">7</span>Visited (the number is the move)</li>
-            <li><span class="sw kb-sq l played current"><span class="sw-knight">&#9822;</span></span>The knight, now</li>
-            <li><span class="sw kb-sq l next"></span>Where the knight can go next (brightest: the best move)</li>
-            <li><span class="sw kb-sq l watch"></span>A square to watch</li>
-            <li><span class="sw kb-sq l problem"></span>Where it goes wrong</li>
-            <li><span class="sw kb-sq l missed"></span>Never reached</li>
-            <li><svg class="sw-line" viewBox="0 0 26 26" aria-hidden="true"><line class="kb-arrow still move" x1="3" y1="13" x2="18" y2="13"/><polygon class="kb-head still move" points="24,13 17,9 17,17"/></svg>The move played</li>
-            <li><svg class="sw-line" viewBox="0 0 26 26" aria-hidden="true"><line class="kb-arrow still lost" x1="3" y1="13" x2="18" y2="13"/><polygon class="kb-head still lost" points="24,13 17,9 17,17"/><path class="kb-cross" d="M7,9 L13,17 M13,9 L7,17"/></svg>A way in that is gone</li>
-            <li><svg class="sw-line" viewBox="0 0 26 26" aria-hidden="true"><line class="kb-arrow still only" x1="3" y1="13" x2="18" y2="13"/><polygon class="kb-head still only" points="24,13 17,9 17,17"/></svg>The only way in left</li>
-            <li><span class="sw kb-sq l clue">15</span>A Daily checkpoint</li>
-            <li><span class="sw kb-sq l count">3</span>Moves a knight has from there</li><li><span class="sw kb-sq l count few">2</span>Only 2 moves or fewer: as hard as a corner</li><li><span class="sw kb-sq l count lost">2</span>Moves lost to an obstacle</li><li><span class="sw kb-sq l calm"></span>Left for later (the centre)</li>
-            <li><span class="sw kb-sq l blocked"></span>Blocked square</li>
-        </ul>
-        <p class="codex-legend-note">Squares are named like a chessboard: letters along the bottom, numbers up the side, a1 in the bottom-left corner.</p>
+    <section class="story" id="edges">
+        <h2><span class="codex-num">1</span>Edges early, middle last</h2>
+        <p class="story-rule">Middle squares are the doors to the edge squares. Use up the middle too early and an edge square gets locked out.</p>
+        <div class="story-card" data-story="edges"></div>
     </section>
 
-    <section class="codex-step" id="edges">
-        <h2><span class="codex-num">1</span>Work the edges first</h2>
-        <p class="codex-idea">Edge squares have few ways in, so they get cut off first. Visit them early and keep the easy middle for the end.</p>
-        <div class="codex-seq codex-seq-1"><figure class="codex-fig"><div class="kb kb-small" role="img" aria-label="The first 14 moves from a1 on a 6 by 6 board. 9 of them are on the outer edge and none touches the four centre squares."><div class="kb-in" style="--n:6"><span class="kb-sq l"><i class="kb-rank">6</i></span><span class="kb-sq d"></span><span class="kb-sq l played">4</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played"><i class="kb-rank">5</i>3</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played">5</span><span class="kb-sq l played current"></span><span class="kb-sq l"><i class="kb-rank">4</i></span><span class="kb-sq d"></span><span class="kb-sq l calm"></span><span class="kb-sq d calm"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played"><i class="kb-rank">3</i>9</span><span class="kb-sq l played">2</span><span class="kb-sq d calm"></span><span class="kb-sq l calm"></span><span class="kb-sq d played">13</span><span class="kb-sq l played">6</span><span class="kb-sq l"><i class="kb-rank">2</i></span><span class="kb-sq d"></span><span class="kb-sq l played">8</span><span class="kb-sq d played">11</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played"><i class="kb-rank">1</i><i class="kb-file">a</i>1</span><span class="kb-sq l played"><i class="kb-file">b</i>10</span><span class="kb-sq d"><i class="kb-file">c</i></span><span class="kb-sq l"><i class="kb-file">d</i></span><span class="kb-sq d played"><i class="kb-file">e</i>7</span><span class="kb-sq l played"><i class="kb-file">f</i>12</span><span class="kb-knight" style="--x:5;--y:1" aria-hidden="true">&#9822;</span></div></div><figcaption>First 14 moves from a1: 9 on the edge, the centre (dashed) untouched.</figcaption></figure></div>
-        <div class="codex-example"><b>In this example:</b> the knight starts on a1 and always takes the square with the fewest onward moves. 9 of its first 14 moves land on the outer edge, and none of the four centre squares (c3, d3, c4, d4) is used yet. They are saved for the end, when easy-to-reach squares are exactly what you need.</div>
-    </section>
-
-    <section class="codex-step" id="corners">
+    <section class="story" id="corners">
         <h2><span class="codex-num">2</span>Pass through corners</h2>
-        <p class="codex-idea">A corner has only two neighbours. To visit it in the middle of a tour, you must come in through one and leave through the other. So when you land next to a corner and its other neighbour is still free, go into the corner now and leave by that neighbour.</p>
-        <div class="codex-seq codex-seq-3"><figure class="codex-fig"><span class="codex-tag codex-tag-before">Before</span><div class="kb kb-small" role="img" aria-label="Move 6: the knight is on b3, one of the corner a1's two neighbours. The other, c2, is still free."><div class="kb-in" style="--n:6"><span class="kb-sq l"><i class="kb-rank">6</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played"><i class="kb-rank">5</i>1</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">4</i></span><span class="kb-sq d"></span><span class="kb-sq l played">2</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">3</i></span><span class="kb-sq l played current"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played">3</span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">2</i></span><span class="kb-sq d"></span><span class="kb-sq l watch"></span><span class="kb-sq d played">5</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d next pick"><i class="kb-rank">1</i><i class="kb-file">a</i></span><span class="kb-sq l"><i class="kb-file">b</i></span><span class="kb-sq d"><i class="kb-file">c</i></span><span class="kb-sq l"><i class="kb-file">d</i></span><span class="kb-sq d"><i class="kb-file">e</i></span><span class="kb-sq l played"><i class="kb-file">f</i>4</span><svg class="kb-ov" viewBox="0 0 6 6" aria-hidden="true"><polyline class="kb-arrow still short" points="1.14,3.5 0.5,3.5 0.5,4.98"/><polygon class="kb-head still short" points="0.5,5.16 0.4,4.92 0.6,4.92"/></svg><span class="kb-knight" style="--x:1;--y:3" aria-hidden="true">&#9822;</span></div></div><figcaption>Move 6: on b3, next to a1. Go in now (green); c2 is the way out.</figcaption></figure><figure class="codex-fig"><span class="codex-tag codex-tag-right">Right</span><div class="kb kb-small" role="img" aria-label="Right: move 7 into a1, move 8 out to c2. The corner is done."><div class="kb-in" style="--n:6"><span class="kb-sq l"><i class="kb-rank">6</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played"><i class="kb-rank">5</i>1</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">4</i></span><span class="kb-sq d"></span><span class="kb-sq l played">2</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">3</i></span><span class="kb-sq l played">6</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played">3</span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">2</i></span><span class="kb-sq d"></span><span class="kb-sq l played">8</span><span class="kb-sq d played">5</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played"><i class="kb-rank">1</i><i class="kb-file">a</i>7</span><span class="kb-sq l"><i class="kb-file">b</i></span><span class="kb-sq d"><i class="kb-file">c</i></span><span class="kb-sq l"><i class="kb-file">d</i></span><span class="kb-sq d"><i class="kb-file">e</i></span><span class="kb-sq l played"><i class="kb-file">f</i>4</span><svg class="kb-ov" viewBox="0 0 6 6" aria-hidden="true"><polyline class="kb-arrow still short" points="1.14,3.5 0.5,3.5 0.5,4.98"/><polygon class="kb-head still short" points="0.5,5.16 0.4,4.92 0.6,4.92"/><polyline class="kb-arrow still" points="0.86,5.5 2.5,5.5 2.5,5.02"/><polygon class="kb-head still" points="2.5,4.84 2.6,5.08 2.4,5.08"/></svg></div></div><figcaption>Moves 7–8: into a1, out to c2.</figcaption></figure><figure class="codex-fig"><span class="codex-tag codex-tag-wrong">Wrong</span><div class="kb kb-small" role="img" aria-label="Wrong: move 7 goes to c1 instead. a1 now has one way in left, c2, so it can only be the last square of the tour."><div class="kb-in" style="--n:6"><span class="kb-sq l"><i class="kb-rank">6</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played"><i class="kb-rank">5</i>1</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">4</i></span><span class="kb-sq d"></span><span class="kb-sq l played">2</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">3</i></span><span class="kb-sq l played">6</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played">3</span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">2</i></span><span class="kb-sq d"></span><span class="kb-sq l watch"></span><span class="kb-sq d played">5</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d watch"><i class="kb-rank">1</i><i class="kb-file">a</i></span><span class="kb-sq l"><i class="kb-file">b</i></span><span class="kb-sq d played current"><i class="kb-file">c</i></span><span class="kb-sq l"><i class="kb-file">d</i></span><span class="kb-sq d"><i class="kb-file">e</i></span><span class="kb-sq l played"><i class="kb-file">f</i>4</span><svg class="kb-ov" viewBox="0 0 6 6" aria-hidden="true"><polyline class="kb-arrow still move" points="1.5,3.86 1.5,5.5 1.98,5.5"/><polygon class="kb-head still move" points="2.16,5.5 1.92,5.6 1.92,5.4"/><line class="kb-arrow still ray lost cross" x1="1.366" y1="3.768" x2="0.737" y2="5.026"/><polygon class="kb-head still ray lost cross" points="0.661,5.178 0.679,4.941 0.84,5.021"/><path class="kb-cross" d="M0.903,4.215 L1.223,4.535 M1.223,4.215 L0.903,4.535"/></svg><span class="kb-knight" style="--x:2;--y:5" aria-hidden="true">&#9822;</span></div></div><figcaption>Move 7 to c1: the way in from b3 is gone (✕). Only c2 (gold) is left, so a1 must be last.</figcaption></figure></div>
-        <div class="codex-example"><b>In this example:</b> a1's two neighbours are b3 and c2. At move 6 the knight is on b3. <b>Right:</b> jump into a1 (move 7), then out to c2 (move 8), and the corner is done. <b>Wrong:</b> jump to c1 instead. Now a1 can only be entered from c2 and has no way out, so it must be the very last square of your tour.</div>
+        <p class="story-rule">A corner has only two doors. Go in through one and out through the other.</p>
+        <div class="story-card" data-story="corners"></div>
     </section>
 
-    <section class="codex-step" id="ways-in">
-        <h2><span class="codex-num">3</span>Count the ways in</h2>
-        <p class="codex-idea">Check the squares around your path, not just the knight. A square with only one way in left can only be your last square (unless the knight can jump onto it right now), and a tour has only one last square.</p>
-        <div class="codex-seq codex-seq-1"><figure class="codex-fig"><div class="kb kb-small" role="img" aria-label="a4's four neighbours are b6, c5, b2 and c3. Three are already visited, so c3 is its only way in."><div class="kb-in" style="--n:6"><span class="kb-sq l played"><i class="kb-rank">6</i>2</span><span class="kb-sq d played">7</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played">5</span><span class="kb-sq d"><i class="kb-rank">5</i></span><span class="kb-sq l"></span><span class="kb-sq d played">3</span><span class="kb-sq l played">6</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l watch"><i class="kb-rank">4</i></span><span class="kb-sq d played">1</span><span class="kb-sq l played">8</span><span class="kb-sq d"></span><span class="kb-sq l played">4</span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">3</i></span><span class="kb-sq l"></span><span class="kb-sq d watch"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">2</i></span><span class="kb-sq d played">9</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played current"></span><span class="kb-sq d"><i class="kb-rank">1</i><i class="kb-file">a</i></span><span class="kb-sq l"><i class="kb-file">b</i></span><span class="kb-sq d"><i class="kb-file">c</i></span><span class="kb-sq l played"><i class="kb-file">d</i>10</span><span class="kb-sq d"><i class="kb-file">e</i></span><span class="kb-sq l"><i class="kb-file">f</i></span><svg class="kb-ov" viewBox="0 0 6 6" aria-hidden="true"><line class="kb-arrow still ray lost cross" x1="1.366" y1="4.232" x2="0.737" y2="2.974"/><polygon class="kb-head still ray lost cross" points="0.661,2.822 0.84,2.979 0.679,3.059"/><path class="kb-cross" d="M0.903,3.465 L1.223,3.785 M1.223,3.465 L0.903,3.785"/><line class="kb-arrow still ray lost cross" x1="1.366" y1="0.768" x2="0.737" y2="2.026"/><polygon class="kb-head still ray lost cross" points="0.661,2.178 0.679,1.941 0.84,2.021"/><path class="kb-cross" d="M0.903,1.215 L1.223,1.535 M1.223,1.215 L0.903,1.535"/><line class="kb-arrow still ray lost cross" x1="2.232" y1="1.634" x2="0.974" y2="2.263"/><polygon class="kb-head still ray lost cross" points="0.822,2.339 0.979,2.16 1.059,2.321"/><path class="kb-cross" d="M1.465,1.777 L1.785,2.097 M1.785,1.777 L1.465,2.097"/><line class="kb-arrow still ray only" x1="2.232" y1="3.366" x2="0.974" y2="2.737"/><polygon class="kb-head still ray only" points="0.822,2.661 1.059,2.679 0.979,2.84"/></svg><span class="kb-knight" style="--x:5;--y:4" aria-hidden="true">&#9822;</span></div></div><figcaption>a4: three ways in gone (red ✕), one left from c3 (gold).</figcaption></figure></div>
-        <div class="codex-example"><b>In this example:</b> a4 can be reached from four squares: b6, c5, b2 and c3. c5 (move 3), b6 (move 7) and b2 (move 9) are already visited, so c3 is its only way in left. a4 has become your last square. If a second square like it appears, the tour can't be finished, so undo.</div>
+    <section class="story" id="doors">
+        <h2><span class="codex-num">3</span>Count the doors</h2>
+        <p class="story-rule">Any square can become a corner. When a square is down to two doors, treat it like one.</p>
+        <div class="story-card" data-story="doors"></div>
     </section>
 
-    <section class="codex-step" id="middle">
-        <h2><span class="codex-num">4</span>Save the middle for last</h2>
-        <p class="codex-idea">The middle of the board is the easiest place to get in and out of. Take the hard squares first and finish there.</p>
-        <div class="codex-seq codex-seq-2"><figure class="codex-fig"><div class="kb kb-small" role="img" aria-label="From the corner a1 a knight has 2 moves: b3 and c2."><div class="kb-in" style="--n:8"><span class="kb-sq l"><i class="kb-rank">8</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">7</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">6</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">5</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">4</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">3</i></span><span class="kb-sq l next"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">2</i></span><span class="kb-sq d"></span><span class="kb-sq l next"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played current"><i class="kb-rank">1</i><i class="kb-file">a</i></span><span class="kb-sq l"><i class="kb-file">b</i></span><span class="kb-sq d"><i class="kb-file">c</i></span><span class="kb-sq l"><i class="kb-file">d</i></span><span class="kb-sq d"><i class="kb-file">e</i></span><span class="kb-sq l"><i class="kb-file">f</i></span><span class="kb-sq d"><i class="kb-file">g</i></span><span class="kb-sq l"><i class="kb-file">h</i></span><svg class="kb-ov" viewBox="0 0 8 8" aria-hidden="true"><line class="kb-arrow still ray" x1="0.634" y1="7.232" x2="1.263" y2="5.974"/><polygon class="kb-head still ray" points="1.339,5.822 1.321,6.059 1.16,5.979"/><line class="kb-arrow still ray" x1="0.768" y1="7.366" x2="2.026" y2="6.737"/><polygon class="kb-head still ray" points="2.178,6.661 2.021,6.84 1.941,6.679"/></svg><span class="kb-knight" style="--x:0;--y:7" aria-hidden="true">&#9822;</span></div></div><figcaption>From the corner a1: 2 moves.</figcaption></figure><figure class="codex-fig"><div class="kb kb-small" role="img" aria-label="From d4 in the centre a knight has 8 moves."><div class="kb-in" style="--n:8"><span class="kb-sq l"><i class="kb-rank">8</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">7</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">6</i></span><span class="kb-sq d"></span><span class="kb-sq l next"></span><span class="kb-sq d"></span><span class="kb-sq l next"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">5</i></span><span class="kb-sq l next"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l next"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">4</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played current"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">3</i></span><span class="kb-sq l next"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l next"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">2</i></span><span class="kb-sq d"></span><span class="kb-sq l next"></span><span class="kb-sq d"></span><span class="kb-sq l next"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">1</i><i class="kb-file">a</i></span><span class="kb-sq l"><i class="kb-file">b</i></span><span class="kb-sq d"><i class="kb-file">c</i></span><span class="kb-sq l"><i class="kb-file">d</i></span><span class="kb-sq d"><i class="kb-file">e</i></span><span class="kb-sq l"><i class="kb-file">f</i></span><span class="kb-sq d"><i class="kb-file">g</i></span><span class="kb-sq l"><i class="kb-file">h</i></span><svg class="kb-ov" viewBox="0 0 8 8" aria-hidden="true"><line class="kb-arrow still ray" x1="3.768" y1="4.634" x2="5.026" y2="5.263"/><polygon class="kb-head still ray" points="5.178,5.339 4.941,5.321 5.021,5.16"/><line class="kb-arrow still ray" x1="3.634" y1="4.768" x2="4.263" y2="6.026"/><polygon class="kb-head still ray" points="4.339,6.178 4.16,6.021 4.321,5.941"/><line class="kb-arrow still ray" x1="3.366" y1="4.768" x2="2.737" y2="6.026"/><polygon class="kb-head still ray" points="2.661,6.178 2.679,5.941 2.84,6.021"/><line class="kb-arrow still ray" x1="3.232" y1="4.634" x2="1.974" y2="5.263"/><polygon class="kb-head still ray" points="1.822,5.339 1.979,5.16 2.059,5.321"/><line class="kb-arrow still ray" x1="3.232" y1="4.366" x2="1.974" y2="3.737"/><polygon class="kb-head still ray" points="1.822,3.661 2.059,3.679 1.979,3.84"/><line class="kb-arrow still ray" x1="3.366" y1="4.232" x2="2.737" y2="2.974"/><polygon class="kb-head still ray" points="2.661,2.822 2.84,2.979 2.679,3.059"/><line class="kb-arrow still ray" x1="3.634" y1="4.232" x2="4.263" y2="2.974"/><polygon class="kb-head still ray" points="4.339,2.822 4.321,3.059 4.16,2.979"/><line class="kb-arrow still ray" x1="3.768" y1="4.366" x2="5.026" y2="3.737"/><polygon class="kb-head still ray" points="5.178,3.661 5.021,3.84 4.941,3.679"/></svg><span class="kb-knight" style="--x:3;--y:4" aria-hidden="true">&#9822;</span></div></div><figcaption>From d4 in the centre: 8 moves.</figcaption></figure></div><div class="codex-seq codex-seq-1"><figure class="codex-fig"><div class="kb kb-mid" role="img" aria-label="Moves from every square of an empty board: 2 in the corners, 3 or 4 along the edges, 8 in the centre."><div class="kb-in" style="--n:8"><span class="kb-sq l count few"><i class="kb-rank">8</i>2</span><span class="kb-sq d count some">3</span><span class="kb-sq l count">4</span><span class="kb-sq d count">4</span><span class="kb-sq l count">4</span><span class="kb-sq d count">4</span><span class="kb-sq l count some">3</span><span class="kb-sq d count few">2</span><span class="kb-sq d count some"><i class="kb-rank">7</i>3</span><span class="kb-sq l count">4</span><span class="kb-sq d count">6</span><span class="kb-sq l count">6</span><span class="kb-sq d count">6</span><span class="kb-sq l count">6</span><span class="kb-sq d count">4</span><span class="kb-sq l count some">3</span><span class="kb-sq l count"><i class="kb-rank">6</i>4</span><span class="kb-sq d count">6</span><span class="kb-sq l count many">8</span><span class="kb-sq d count many">8</span><span class="kb-sq l count many">8</span><span class="kb-sq d count many">8</span><span class="kb-sq l count">6</span><span class="kb-sq d count">4</span><span class="kb-sq d count"><i class="kb-rank">5</i>4</span><span class="kb-sq l count">6</span><span class="kb-sq d count many">8</span><span class="kb-sq l count many">8</span><span class="kb-sq d count many">8</span><span class="kb-sq l count many">8</span><span class="kb-sq d count">6</span><span class="kb-sq l count">4</span><span class="kb-sq l count"><i class="kb-rank">4</i>4</span><span class="kb-sq d count">6</span><span class="kb-sq l count many">8</span><span class="kb-sq d count many">8</span><span class="kb-sq l count many">8</span><span class="kb-sq d count many">8</span><span class="kb-sq l count">6</span><span class="kb-sq d count">4</span><span class="kb-sq d count"><i class="kb-rank">3</i>4</span><span class="kb-sq l count">6</span><span class="kb-sq d count many">8</span><span class="kb-sq l count many">8</span><span class="kb-sq d count many">8</span><span class="kb-sq l count many">8</span><span class="kb-sq d count">6</span><span class="kb-sq l count">4</span><span class="kb-sq l count some"><i class="kb-rank">2</i>3</span><span class="kb-sq d count">4</span><span class="kb-sq l count">6</span><span class="kb-sq d count">6</span><span class="kb-sq l count">6</span><span class="kb-sq d count">6</span><span class="kb-sq l count">4</span><span class="kb-sq d count some">3</span><span class="kb-sq d count few"><i class="kb-rank">1</i><i class="kb-file">a</i>2</span><span class="kb-sq l count some"><i class="kb-file">b</i>3</span><span class="kb-sq d count"><i class="kb-file">c</i>4</span><span class="kb-sq l count"><i class="kb-file">d</i>4</span><span class="kb-sq d count"><i class="kb-file">e</i>4</span><span class="kb-sq l count"><i class="kb-file">f</i>4</span><span class="kb-sq d count some"><i class="kb-file">g</i>3</span><span class="kb-sq l count few"><i class="kb-file">h</i>2</span></div></div><figcaption>Moves from every square of an empty board. Red: 2 or fewer.</figcaption></figure></div>
-        <div class="codex-example"><b>In this example:</b> from a1 a knight can only reach b3 and c2. From d4 it can reach eight squares. Across the whole board it has 2 moves from each corner, 3 or 4 along the edges (b1 has 3, c1 has 4) and 8 from each of the 16 centre squares.</div>
+    <section class="story" id="obstacles">
+        <h2><span class="codex-num">4</span>Obstacles make new corners</h2>
+        <p class="story-rule">A blocked square takes a door away from the squares around it.</p>
+        <div class="story-card" data-story="obstacles"></div>
     </section>
 
-    <section class="codex-step" id="rule">
-        <h2><span class="codex-num">5</span>The one rule: fewest onward moves</h2>
-        <p class="codex-idea">Warnsdorff’s rule (1823) puts the first four habits into one line: always move to the square that has the fewest onward moves.</p>
-        <div class="codex-seq codex-seq-1"><figure class="codex-fig"><div class="kb kb-mid" role="img" aria-label="The knight on c1 (move 3) can go to a2, d3 or e2, with 2, 7 and 5 onward moves. Warnsdorff picks a2."><div class="kb-in" style="--n:8"><span class="kb-sq l"><i class="kb-rank">8</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">7</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">6</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">5</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">4</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">3</i></span><span class="kb-sq l played"></span><span class="kb-sq d"></span><span class="kb-sq l next">7</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l next pick"><i class="kb-rank">2</i>2</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l next">5</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played"><i class="kb-rank">1</i><i class="kb-file">a</i></span><span class="kb-sq l"><i class="kb-file">b</i></span><span class="kb-sq d played current"><i class="kb-file">c</i></span><span class="kb-sq l"><i class="kb-file">d</i></span><span class="kb-sq d"><i class="kb-file">e</i></span><span class="kb-sq l"><i class="kb-file">f</i></span><span class="kb-sq d"><i class="kb-file">g</i></span><span class="kb-sq l"><i class="kb-file">h</i></span><svg class="kb-ov" viewBox="0 0 8 8" aria-hidden="true"><polyline class="kb-arrow still short" points="2.5,7.14 2.5,6.5 1.02,6.5"/><polygon class="kb-head still short" points="0.84,6.5 1.08,6.4 1.08,6.6"/></svg><span class="kb-knight" style="--x:2;--y:7" aria-hidden="true">&#9822;</span></div></div><figcaption>Knight on c1, a1 and b3 visited. Green numbers: each square’s onward moves.</figcaption></figure></div>
-        <div class="codex-example"><b>In this example:</b> the knight is on c1 after a1 and b3. It can go to a2, d3 or e2. Count the unvisited squares each one leads to: a2 has 2 (b4 and c3), e2 has 5, d3 has 7. Go to a2, the hardest square to come back to. <b>A tie?</b> Pick the square nearer an edge, and if it leads to a dead end, come back and take the other.</div>
+    <section class="story" id="step-back">
+        <h2><span class="codex-num">5</span>Step back further</h2>
+        <p class="story-rule">When you hit a dead end, the real mistake is usually several moves back.</p>
+        <div class="story-card" data-story="back"></div>
     </section>
 
-    <section class="codex-step" id="step-back">
-        <h2><span class="codex-num">6</span>Step back further</h2>
-        <p class="codex-idea">When you hit a dead end, the real mistake is usually several moves back. Undoing one move rarely helps.</p>
-        <div class="codex-seq codex-seq-2"><figure class="codex-fig"><span class="codex-tag codex-tag-before">Before</span><div class="kb kb-small" role="img" aria-label="Move 3: green squares can still lead to a full tour; the red one cannot."><div class="kb-in" style="--n:5"><span class="kb-sq l"><i class="kb-rank">5</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"><i class="kb-rank">4</i></span><span class="kb-sq l"></span><span class="kb-sq d problem"></span><span class="kb-sq l"></span><span class="kb-sq d next"></span><span class="kb-sq l"><i class="kb-rank">3</i></span><span class="kb-sq d played">2</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"><i class="kb-rank">2</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l played current"></span><span class="kb-sq d"></span><span class="kb-sq l played"><i class="kb-rank">1</i><i class="kb-file">a</i>1</span><span class="kb-sq d next"><i class="kb-file">b</i></span><span class="kb-sq l"><i class="kb-file">c</i></span><span class="kb-sq d"><i class="kb-file">d</i></span><span class="kb-sq l"><i class="kb-file">e</i></span><span class="kb-knight" style="--x:3;--y:3" aria-hidden="true">&#9822;</span></div></div><figcaption>Move 3 on d2: b1 and e4 can still finish; c4 can't.</figcaption></figure><figure class="codex-fig"><span class="codex-tag codex-tag-after">After</span><div class="kb kb-small" role="img" aria-label="Stuck at move 14 with 11 squares never reached. The mistake was move 4."><div class="kb-in" style="--n:5"><span class="kb-sq l missed"><i class="kb-rank">5</i></span><span class="kb-sq d missed"></span><span class="kb-sq l missed"></span><span class="kb-sq d missed"></span><span class="kb-sq l missed"></span><span class="kb-sq d played"><i class="kb-rank">4</i>12</span><span class="kb-sq l played">7</span><span class="kb-sq d played problem">4</span><span class="kb-sq l missed"></span><span class="kb-sq d missed"></span><span class="kb-sq l missed"><i class="kb-rank">3</i></span><span class="kb-sq d played">2</span><span class="kb-sq l played">11</span><span class="kb-sq d played">8</span><span class="kb-sq l played">5</span><span class="kb-sq d missed"><i class="kb-rank">2</i></span><span class="kb-sq l played">13</span><span class="kb-sq d played">6</span><span class="kb-sq l played">3</span><span class="kb-sq d played">10</span><span class="kb-sq l played"><i class="kb-rank">1</i><i class="kb-file">a</i>1</span><span class="kb-sq d missed"><i class="kb-file">b</i></span><span class="kb-sq l played"><i class="kb-file">c</i>9</span><span class="kb-sq d played current"><i class="kb-file">d</i></span><span class="kb-sq l missed"><i class="kb-file">e</i></span><span class="kb-knight" style="--x:3;--y:4" aria-hidden="true">&#9822;</span></div></div><figcaption>c4 was played (move 4). Stuck at move 14, 11 squares missed.</figcaption></figure></div>
-        <div class="codex-example"><b>In this example:</b> on a 5×5 board the knight is on d2 at move 3. From b1 and e4 a full tour is still possible (green); from c4 it is not (red). It played c4 and only got stuck 10 moves later, on d1 at move 14, with 11 squares never reached (dashed). The fix is not the last move: undo back to move 3 and try b1 and e4.</div>
+    <section class="story" id="colours">
+        <h2><span class="codex-num">6</span>Daily: check the colours</h2>
+        <p class="story-rule">Every knight move lands on the other colour. Use it to see if a checkpoint is still reachable.</p>
+        <div class="story-card" data-story="colours"></div>
     </section>
 
-    <section class="codex-step" id="classic">
-        <h2><span class="codex-num">7</span>Classic: obstacles make new corners</h2>
-        <p class="codex-idea">A blocked square takes a way in away from every square a knight could reach it from. Squares beside obstacles can drop as low as a corner.</p>
-        <div class="codex-seq codex-seq-2"><figure class="codex-fig"><span class="codex-tag codex-tag-before">Before</span><div class="kb kb-small" role="img" aria-label="A 6 by 6 board with no obstacles: how many moves a knight has from each square. c4 and d3 (gold) are about to be blocked."><div class="kb-in" style="--n:6"><span class="kb-sq l count few"><i class="kb-rank">6</i>2</span><span class="kb-sq d count">3</span><span class="kb-sq l count">4</span><span class="kb-sq d count">4</span><span class="kb-sq l count">3</span><span class="kb-sq d count few">2</span><span class="kb-sq d count"><i class="kb-rank">5</i>3</span><span class="kb-sq l count">4</span><span class="kb-sq d count">6</span><span class="kb-sq l count">6</span><span class="kb-sq d count">4</span><span class="kb-sq l count">3</span><span class="kb-sq l count"><i class="kb-rank">4</i>4</span><span class="kb-sq d count">6</span><span class="kb-sq l count watch">8</span><span class="kb-sq d count">8</span><span class="kb-sq l count">6</span><span class="kb-sq d count">4</span><span class="kb-sq d count"><i class="kb-rank">3</i>4</span><span class="kb-sq l count">6</span><span class="kb-sq d count">8</span><span class="kb-sq l count watch">8</span><span class="kb-sq d count">6</span><span class="kb-sq l count">4</span><span class="kb-sq l count"><i class="kb-rank">2</i>3</span><span class="kb-sq d count">4</span><span class="kb-sq l count">6</span><span class="kb-sq d count">6</span><span class="kb-sq l count">4</span><span class="kb-sq d count">3</span><span class="kb-sq d count few"><i class="kb-rank">1</i><i class="kb-file">a</i>2</span><span class="kb-sq l count"><i class="kb-file">b</i>3</span><span class="kb-sq d count"><i class="kb-file">c</i>4</span><span class="kb-sq l count"><i class="kb-file">d</i>4</span><span class="kb-sq d count"><i class="kb-file">e</i>3</span><span class="kb-sq l count few"><i class="kb-file">f</i>2</span></div></div><figcaption>No obstacles. c4 and d3 (gold) are about to be blocked.</figcaption></figure><figure class="codex-fig"><span class="codex-tag codex-tag-after">After</span><div class="kb kb-small" role="img" aria-label="c4 and d3 blocked: 14 squares lose ways in (gold outline), and 6 of them drop to 2."><div class="kb-in" style="--n:6"><span class="kb-sq l count few"><i class="kb-rank">6</i>2</span><span class="kb-sq d count few lost">2</span><span class="kb-sq l count">4</span><span class="kb-sq d count lost">3</span><span class="kb-sq l count">3</span><span class="kb-sq d count few">2</span><span class="kb-sq d count few lost"><i class="kb-rank">5</i>2</span><span class="kb-sq l count">4</span><span class="kb-sq d count lost">5</span><span class="kb-sq l count">6</span><span class="kb-sq d count few lost">2</span><span class="kb-sq l count">3</span><span class="kb-sq l count"><i class="kb-rank">4</i>4</span><span class="kb-sq d count lost">5</span><span class="kb-sq l blocked"></span><span class="kb-sq d count">8</span><span class="kb-sq l count">6</span><span class="kb-sq d count lost">3</span><span class="kb-sq d count lost"><i class="kb-rank">3</i>3</span><span class="kb-sq l count">6</span><span class="kb-sq d count">8</span><span class="kb-sq l blocked"></span><span class="kb-sq d count lost">5</span><span class="kb-sq l count">4</span><span class="kb-sq l count"><i class="kb-rank">2</i>3</span><span class="kb-sq d count few lost">2</span><span class="kb-sq l count">6</span><span class="kb-sq d count lost">5</span><span class="kb-sq l count">4</span><span class="kb-sq d count few lost">2</span><span class="kb-sq d count few"><i class="kb-rank">1</i><i class="kb-file">a</i>2</span><span class="kb-sq l count"><i class="kb-file">b</i>3</span><span class="kb-sq d count lost"><i class="kb-file">c</i>3</span><span class="kb-sq l count"><i class="kb-file">d</i>4</span><span class="kb-sq d count few lost"><i class="kb-file">e</i>2</span><span class="kb-sq l count few"><i class="kb-file">f</i>2</span></div></div><figcaption>c4 and d3 blocked: 14 squares lose moves (gold outline).</figcaption></figure></div>
-        <div class="codex-example"><b>In this example:</b> blocking c4 and d3 takes moves away from 14 squares. b2 had 4 moves; it loses c4 and d3 and drops to 2. 6 squares drop to 2, as few as a corner: b6, a5, e5, b2, f2 and e1. Treat them like corners and visit them early.</div>
+    <section class="story" id="tools">
+        <h2><span class="codex-num">&#9822;</span>Knighted! can help</h2>
         <ul class="codex-tips">
-        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></span><div><b>The green numbers on the board</b> are your legal moves; each shows the move number that square would be. Counting onward moves is up to you. (Settings → Next Move Hints turns them off.)</div></li>
-        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><div><b>Hold Undo</b> to step back many moves at once; hold Redo to replay them.</div></li>
-        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg></span><div><b>Hint → Check your path</b> says whether your tour can still be finished and, if not, the exact move where it went wrong. <i>Guide me</i> lights up each right move; <i>Show me</i> plays the solution. Free players get 2 checks a game, and Guide me and Show me cost an ad each; with Premium they are free. A guided board doesn’t count as a win, and your own game is always given back.</div></li>
+            <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg></span><div><b>Hint → Check your path</b> tells you whether your tour can still be finished, and the exact move where it went wrong. Free players get 2 checks a game.</div></li>
+            <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><div><b>Hold Undo</b> to step back many moves at once.</div></li>
+            <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></span><div><b>The green numbers</b> on the board are the squares you can move to next.</div></li>
+            <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg></span><div><b>In a Daily,</b> press and hold an empty square to pencil in a guess or reveal a clue.</div></li>
         </ul>
     </section>
-    <section class="codex-step" id="colours">
-        <h2><span class="codex-num">8</span>Daily: check the colours</h2>
-        <p class="codex-idea">Every knight move lands on the other colour. So an odd number of moves always ends on the other colour, and an even number on the same colour. One glance tells you whether a checkpoint is still reachable.</p>
-        <div class="codex-seq codex-seq-2"><figure class="codex-fig"><span class="codex-tag codex-tag-on track">On track</span><div class="kb kb-small kb-colours" role="img" aria-label="On track: move 12 on dark c1, checkpoint 15 on light e6, three moves away: dark, light, dark, light."><div class="kb-in" style="--n:6"><span class="kb-sq l"><i class="kb-rank">6</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l clue">15</span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">5</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">4</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d next">14</span><span class="kb-sq d"><i class="kb-rank">3</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l next">13</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">2</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">1</i><i class="kb-file">a</i></span><span class="kb-sq l"><i class="kb-file">b</i></span><span class="kb-sq d played current"><i class="kb-file">c</i></span><span class="kb-sq l"><i class="kb-file">d</i></span><span class="kb-sq d"><i class="kb-file">e</i></span><span class="kb-sq l"><i class="kb-file">f</i></span><svg class="kb-ov" viewBox="0 0 6 6" aria-hidden="true"><polyline class="kb-arrow still" points="2.5,5.14 2.5,3.5 2.98,3.5"/><polygon class="kb-head still" points="3.16,3.5 2.92,3.6 2.92,3.4"/><polyline class="kb-arrow still" points="3.86,3.5 5.5,3.5 5.5,3.02"/><polygon class="kb-head still" points="5.5,2.84 5.6,3.08 5.4,3.08"/><polyline class="kb-arrow still" points="5.5,2.14 5.5,0.5 5.02,0.5"/><polygon class="kb-head still" points="4.84,0.5 5.08,0.4 5.08,0.6"/></svg><span class="kb-knight" style="--x:2;--y:5" aria-hidden="true">&#9822;</span></div></div><figcaption>Move 12 on c1 (dark) → 15 on e6 (light) in 3 moves.</figcaption></figure><figure class="codex-fig"><span class="codex-tag codex-tag-off track">Off track</span><div class="kb kb-small kb-colours" role="img" aria-label="Off track: move 12 on light d1. Checkpoint 15 on e6 is also light, and three moves always change colour, so it cannot be reached at move 15."><div class="kb-in" style="--n:6"><span class="kb-sq l"><i class="kb-rank">6</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l clue">15</span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">5</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">4</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">3</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">2</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">1</i><i class="kb-file">a</i></span><span class="kb-sq l"><i class="kb-file">b</i></span><span class="kb-sq d"><i class="kb-file">c</i></span><span class="kb-sq l played current problem"><i class="kb-file">d</i></span><span class="kb-sq d"><i class="kb-file">e</i></span><span class="kb-sq l"><i class="kb-file">f</i></span><span class="kb-knight" style="--x:3;--y:5" aria-hidden="true">&#9822;</span></div></div><figcaption>Move 12 on d1 (light): e6 is light too. Not reachable in 3.</figcaption></figure></div>
-        <div class="codex-example"><b>In this example:</b> checkpoint 15 is on e6, a light square, 3 moves after move 12. <b>On track:</b> the knight is on c1, a dark square, and c1 → d3 → f4 → e6 gets there (dark, light, dark, light). <b>Off track:</b> the knight is on d1, a light square. Three moves always end on the other colour, a dark square, so e6 can't be move 15 from here. Go back before you waste more moves.</div>
-    </section>
 
-    <section class="codex-step" id="backwards">
-        <h2><span class="codex-num">9</span>Daily: work backwards</h2>
-        <p class="codex-idea">A checkpoint tells you where the knight must be, so it also narrows down the move before it.</p>
-        <div class="codex-seq codex-seq-1"><figure class="codex-fig"><div class="kb kb-small" role="img" aria-label="Checkpoint 20 on e5: move 19 must be one of the 4 squares a knight can reach e5 from."><div class="kb-in" style="--n:6"><span class="kb-sq l"><i class="kb-rank">6</i></span><span class="kb-sq d"></span><span class="kb-sq l next">19</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">5</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d clue">20</span><span class="kb-sq l"></span><span class="kb-sq l"><i class="kb-rank">4</i></span><span class="kb-sq d"></span><span class="kb-sq l next">19</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">3</i></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l next">19</span><span class="kb-sq d"></span><span class="kb-sq l next">19</span><span class="kb-sq l"><i class="kb-rank">2</i></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"><i class="kb-rank">1</i><i class="kb-file">a</i></span><span class="kb-sq l"><i class="kb-file">b</i></span><span class="kb-sq d"><i class="kb-file">c</i></span><span class="kb-sq l"><i class="kb-file">d</i></span><span class="kb-sq d"><i class="kb-file">e</i></span><span class="kb-sq l"><i class="kb-file">f</i></span><svg class="kb-ov" viewBox="0 0 6 6" aria-hidden="true"><line class="kb-arrow still ray" x1="5.366" y1="3.232" x2="4.737" y2="1.974"/><polygon class="kb-head still ray" points="4.661,1.822 4.84,1.979 4.679,2.059"/><line class="kb-arrow still ray" x1="3.634" y1="3.232" x2="4.263" y2="1.974"/><polygon class="kb-head still ray" points="4.339,1.822 4.321,2.059 4.16,1.979"/><line class="kb-arrow still ray" x1="2.768" y1="2.366" x2="4.026" y2="1.737"/><polygon class="kb-head still ray" points="4.178,1.661 4.021,1.84 3.941,1.679"/><line class="kb-arrow still ray" x1="2.768" y1="0.634" x2="4.026" y2="1.263"/><polygon class="kb-head still ray" points="4.178,1.339 3.941,1.321 4.021,1.16"/></svg></div></div><figcaption>Checkpoint 20 on e5: move 19 must be one of these 4.</figcaption></figure></div>
-        <div class="codex-example"><b>In this example:</b> checkpoint 20 is on e5. Only 4 squares can reach e5: c4, c6, d3 and f3. So move 19 must be one of them. Plan your route to arrive on one of the green squares at move 19, not just near e5.</div>
-    </section>
-
-    <section class="codex-step" id="stuck">
-        <h2><span class="codex-num">10</span>When you’re stuck</h2>
-        <ul class="codex-tips">
-        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><div><b>Go back to the last real choice.</b> Undo to the last move where you had two or more options and take the other one (habit 6).</div></li>
-        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg></span><div><b>Check, don’t guess.</b> In Knighted!, <i>Check your path</i> finds the exact move that went wrong.</div></li>
-        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg></span><div><b>Pencil in your ideas (Daily).</b> Press and hold an empty square to pencil a guess, or to reveal a clue.</div></li>
-        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M3 3h4M3 3v4M21 21h-4M21 21v-4"/></svg></span><div><b>Practise small.</b> A 6×6 Classic board uses the same habits in a quarter of the time.</div></li>
-        </ul>
-    </section>
+<script type="application/json" id="codex-stories">
+{
+ "edges": {
+  "n": 5, "full": true,
+  "setup": { "path": ["b4", "a2"], "target": "d5", "doors": ["c3", "e3"] },
+  "steps": [
+   { "play": [
+     { "say": "The knight can jump to the edge or to the middle. Watch the gold edge square: it has two doors left (dotted)." },
+     { "ghost": ["a2", "c1"], "kind": "short" }, { "ghost": ["a2", "c3"], "kind": "short" },
+     { "check": "doors", "sq": "d5", "equals": 2 } ] },
+   { "play": [
+     { "say": "Say it takes the middle square…" },
+     { "arrow": ["a2", "c3"], "kind": "bad short" }, { "hop": "c3" },
+     { "say": "…and moves on." },
+     { "arrow": ["c3", "e2"], "kind": "bad" }, { "hop": "e2" },
+     { "check": "doors", "sq": "d5", "equals": 1 },
+     { "mark": "d5", "as": "bad" },
+     { "say": "<span class='r'>The gold square has lost a door.</span> Only one way in is left, so it can only be your last square." } ] },
+   { "play": [
+     { "say": "Instead, take the edge square…" },
+     { "arrow": ["a2", "c1"], "kind": "short" }, { "hop": "c1" },
+     { "arrow": ["c1", "e2"] }, { "hop": "e2" },
+     { "check": "doors", "sq": "d5", "equals": 2 },
+     { "check": "finishes" },
+     { "mark": "d5", "as": "good" },
+     { "say": "<span class='g'>The gold square still has both doors</span>, and the middle is saved for later, when you need easy squares." } ] }
+  ]
+ },
+ "corners": {
+  "n": 4, "crop": true,
+  "setup": { "knight": "b3", "target": "a1", "doors": ["b3", "c2"] },
+  "steps": [
+   { "play": [
+     { "say": "The knight is on one of the corner’s two doors (dotted). It can go <b>into the corner</b>, or <b>jump away</b>. Which is better?" },
+     { "ghost": ["b3", "a1"] }, { "ghost": ["b3", "d4"] },
+     { "check": "doors", "sq": "a1", "equals": 1, "note": "b3 is the knight's own square; c2 is the other door" } ] },
+   { "play": [
+     { "say": "Say it jumps away…" },
+     { "arrow": ["b3", "d4"], "kind": "bad" }, { "hop": "d4" },
+     { "check": "doors", "sq": "a1", "equals": 1 },
+     { "mark": "a1", "as": "bad" },
+     { "say": "<span class='r'>The corner just lost a door.</span> It still has one way in, but no way out, so it can only be your <b>last</b> square." } ] },
+   { "play": [
+     { "say": "Instead, go into the corner…" },
+     { "arrow": ["b3", "a1"] }, { "hop": "a1" },
+     { "say": "…and straight out through the other door." },
+     { "arrow": ["a1", "c2"] }, { "hop": "c2" },
+     { "mark": "a1", "as": "good" },
+     { "say": "<span class='g'>Corner done.</span> In through one door, out through the other, and the tour carries on." } ] }
+  ]
+ },
+ "doors": {
+  "n": 5, "full": true,
+  "setup": { "knight": "c2", "been": ["b1", "c4"], "target": "a3", "doors": ["c2", "b5"] },
+  "steps": [
+   { "play": [
+     { "say": "This edge square (gold) normally has four doors. Two are used already (blue), so only two are left (dotted), and the knight is on one of them. It has become a corner." },
+     { "ghost": ["c2", "a3"] }, { "ghost": ["c2", "e3"] },
+     { "check": "doors", "sq": "a3", "equals": 1, "note": "plus the knight's own square c2" } ] },
+   { "play": [
+     { "say": "Say the knight jumps away…" },
+     { "arrow": ["c2", "e3"], "kind": "bad" }, { "hop": "e3" },
+     { "check": "doors", "sq": "a3", "equals": 1 },
+     { "mark": "a3", "as": "bad" },
+     { "say": "<span class='r'>The gold square is down to one door.</span> Like a stranded corner, it can only be your last square." } ] },
+   { "play": [
+     { "say": "Instead, pass through it like a corner…" },
+     { "arrow": ["c2", "a3"] }, { "hop": "a3" },
+     { "arrow": ["a3", "b5"] }, { "hop": "b5" },
+     { "mark": "a3", "as": "good" },
+     { "say": "<span class='g'>Done.</span> In through one door, out through the other." } ] }
+  ]
+ },
+ "obstacles": {
+  "n": 4, "crop": true,
+  "setup": { "knight": "a3", "blocked": ["d2"], "target": "b1", "doors": ["a3", "c3"] },
+  "steps": [
+   { "play": [
+     { "say": "This square (gold) usually has three doors. One is blocked (✕), so only two are left (dotted), just like a corner." },
+     { "ghost": ["a3", "b1"] }, { "ghost": ["a3", "c4"] },
+     { "check": "doors", "sq": "b1", "equals": 1, "note": "plus the knight's own square a3" } ] },
+   { "play": [
+     { "say": "Say the knight jumps away…" },
+     { "arrow": ["a3", "c4"], "kind": "bad" }, { "hop": "c4" },
+     { "check": "doors", "sq": "b1", "equals": 1 },
+     { "mark": "b1", "as": "bad" },
+     { "say": "<span class='r'>The gold square is down to one door</span>, so it can only be your last square." } ] },
+   { "play": [
+     { "say": "Instead, treat it as a corner…" },
+     { "arrow": ["a3", "b1"] }, { "hop": "b1" },
+     { "arrow": ["b1", "c3"] }, { "hop": "c3" },
+     { "mark": "b1", "as": "good" },
+     { "say": "<span class='g'>Done.</span> The blocked square made a new corner, and you passed straight through it." } ] }
+  ]
+ },
+ "back": {
+  "n": 5, "full": true,
+  "setup": { "path": ["a1", "b3", "d2", "c4", "e3", "c2", "b4", "d3", "c1", "e2", "c3", "a4", "b2", "d1"] },
+  "steps": [
+   { "play": [
+     { "check": "stuck" },
+     { "mark": "d1", "as": "bad", "keep": true },
+     { "say": "<span class='r'>Stuck.</span> After 14 moves the knight has nowhere to go, with squares still empty." } ] },
+   { "play": [
+     { "mark": "d1", "as": "bad", "keep": true },
+     { "say": "Undo one move…" },
+     { "undo": 1 },
+     { "check": "noOptions", "except": "d1" },
+     { "mark": "b2", "as": "bad", "keep": true },
+     { "say": "<span class='r'>Still stuck:</span> the only move from here leads straight back to the same dead end. The mistake is further back." } ] },
+   { "play": [
+     { "say": "Go back to move 3, before the wrong turn…" },
+     { "undo": 11, "fast": true },
+     { "arrow": ["d2", "b1"] }, { "hop": "b1" },
+     { "say": "…and take a different square. Now the tour can be finished:" },
+     { "tour": ["a3", "b5", "d4", "e2", "c1", "a2", "b4", "d5", "c3", "e4", "c5", "a4", "b2", "d1", "e3", "c2", "e1", "d3", "e5", "c4", "a5"] },
+     { "check": "complete" },
+     { "mark": "a5", "as": "good" },
+     { "say": "<span class='g'>All 25 squares.</span> The fix was 11 moves back, not 1." } ] }
+  ]
+ },
+ "colours": {
+  "n": 6, "crop": true, "colours": true,
+  "setup": { "knight": "d1", "clue": { "sq": "e6", "n": 15 } },
+  "steps": [
+   { "play": [
+     { "check": "colour", "sq": "d1", "is": "light" }, { "check": "colour", "sq": "e6", "is": "light" },
+     { "say": "At move 12 the knight is on a <b>light</b> square. Checkpoint 15 is also on a light square, three moves away. Can it get there?" } ] },
+   { "play": [
+     { "say": "Try it: three moves…" },
+     { "arrow": ["d1", "e3"], "kind": "bad" }, { "hop": "e3" },
+     { "arrow": ["e3", "d5"], "kind": "bad" }, { "hop": "d5" },
+     { "arrow": ["d5", "f6"], "kind": "bad" }, { "hop": "f6" },
+     { "check": "colour", "sq": "f6", "is": "dark" },
+     { "check": "reach3", "from": "d1", "to": "e6", "possible": false },
+     { "mark": "e6", "as": "bad", "keep": true },
+     { "say": "<span class='r'>It can’t.</span> Light, dark, light, <b>dark</b>: three moves always end on the other colour, never on the light checkpoint." } ] },
+   { "play": [
+     { "say": "If move 12 lands on a <b>dark</b> square instead…", "knight": "c1" },
+     { "arrow": ["c1", "d3"] }, { "hop": "d3" },
+     { "arrow": ["d3", "f4"] }, { "hop": "f4" },
+     { "arrow": ["f4", "e6"] }, { "hop": "e6" },
+     { "check": "colour", "sq": "c1", "is": "dark" },
+     { "mark": "e6", "as": "good" },
+     { "say": "<span class='g'>Dark, light, dark, light:</span> it lands on checkpoint 15 exactly. Check the colour before you commit." } ] }
+  ]
+ }
+}
+</script>
 
     <p class="codex-more">Curious where the puzzle comes from? Read <a href="/knighted/knights-tour">What is the Knight's Tour?</a>: its history, the maths, and how computers solve it.</p>
 
@@ -214,6 +291,7 @@
     </div>
 </footer>
 <script src="/analytics.js"></script>
+<script src="/knighted/codex-stories.js"></script>
 <script>
 // The store row: the same launch switches as /getknighted and the Knight's
 // Tour page (flip all three together, site/README.md).

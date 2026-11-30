@@ -496,95 +496,57 @@ main { flex: 1; }
 .sources li, .sources p { font-size: 14px; color: var(--color-text-secondary); }
 
 /* ── The Knight's Codex (/knighted/how-to-solve) ─────────────────────── */
-/* ONE MEANING PER COLOUR, everywhere on the page (designer, 2026-11-30), and
-   the legend at the top says which: indigo numbered = visited (the move),
-   gold ring + knight = where the knight is, green = a good next square, gold
-   dashed = a square to watch, red = where it goes wrong, gold number = a
-   Daily checkpoint, plain number = moves a knight has from that square
-   (red tint: 2 or fewer; gold outline: lost moves to an obstacle), hatched =
-   blocked. Coordinates sit in the corner of the edge squares. */
-.codex-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 var(--s4); }
-.codex-toc a { padding: 6px 12px; border: 1px solid var(--color-border-accent); border-radius: 999px; background: var(--color-surface); color: var(--color-text-cream); font: 600 13px/1.2 var(--font-body); text-decoration: none; }
-.codex-toc a:hover { border-color: var(--color-primary); }
-.codex-legend-box { margin: 0 0 var(--s4); padding: 14px 16px; border: 1px solid var(--color-border-accent); border-radius: var(--radius-panel); background: var(--color-surface); }
-.codex-legend-title { margin: 0 0 10px; font: 700 13px/1.3 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--color-primary) !important; }
-.codex-legend { list-style: none; padding: 0 !important; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 14px; }
-.codex-legend li { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 14px; color: var(--color-text-secondary) !important; }
-.codex-legend-note { margin: 10px 0 0; font-size: 13px; color: var(--color-text-secondary) !important; }
-.sw { flex: none; width: 26px; height: 26px; border-radius: 4px; font-size: 12px !important; position: relative; }
-.sw.watch { outline-offset: -3px; }
-.sw-knight { color: #EDC13C; font-size: 18px; line-height: 1; }
-/* THE SAMPLES SIT OUTSIDE ANY BOARD, so every board size that is a share of
-   the board (cqw) is fixed here in pixels, or it falls back to the window:
-   a giant blocked ✕, a round visited tile, a solid green square (owner,
-   2026-11-30). */
-.codex-legend .sw.played { border-radius: 4px; }
-.codex-legend .sw.next { box-shadow: inset 0 0 0 2px #57c785; }
-.codex-legend .sw.blocked::after { font-size: 14px; }
-.codex-legend .sw.watch, .codex-legend .sw.problem, .codex-legend .sw.clue { outline-width: 2px; }
-.codex-legend .sw.missed { outline-offset: -3px; }
-.codex-legend .sw.calm, .codex-legend .sw.lost { outline-offset: -3px; }
-.codex-step { margin-top: var(--s5); scroll-margin-top: 16px; }
-.codex-step h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--s2); }
-.codex-num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--gold-gradient); color: var(--color-ink-on-gold); font: 700 15px/30px var(--font-head); text-align: center; }
-.codex-idea { color: var(--color-text-cream) !important; }
-.codex-example { margin: var(--s3) 0 0; padding: 12px 14px; border-left: 3px solid #57c785; background: rgba(87, 199, 133, 0.07); border-radius: 0 10px 10px 0; color: #e2e8f0; font-size: 16px; }
-.codex-example b { color: var(--color-text-cream); }
-.codex-seq { display: grid; gap: 12px; margin: var(--s3) 0 0; }
-.codex-seq-2 { grid-template-columns: 1fr 1fr; }
-.codex-seq-3 { grid-template-columns: 1fr 1fr 1fr; }
-.codex-seq-1 .codex-fig { max-width: 360px; margin: 0 auto; }
-.codex-fig { position: relative; margin: 0; display: flex; flex-direction: column; align-items: center; }
-.codex-fig .kb { max-width: 100%; }
-.codex-fig figcaption { margin-top: 8px; font-size: 14px; line-height: 1.35; text-align: center; color: var(--color-text-secondary); }
-.codex-tag { align-self: flex-start; margin: 0 0 6px; padding: 2px 10px; border-radius: 999px; font: 700 12px/1.6 var(--font-body); letter-spacing: .04em; text-transform: uppercase; background: var(--color-surface-raised); border: 1px solid var(--color-border-accent); color: var(--color-text-cream); }
-.codex-tag-right, .codex-tag-on { border-color: #57c785; color: #8fe0b0; }
-.codex-tag-wrong, .codex-tag-off { border-color: #e5675c; color: #ff9b91; }
-/* Phones keep a before/after pair side by side, so the two can be compared;
-   a three-step row puts Before on its own line above the other two. */
-@media (max-width: 640px) { .codex-seq { gap: 8px; } .codex-seq-3 { grid-template-columns: 1fr 1fr; } .codex-seq-3 .codex-fig:first-child { grid-column: 1 / -1; width: 62%; margin: 0 auto; } .codex-fig figcaption { font-size: 13px; } .codex-fig .kb { padding: 3px; } }
-@media (max-width: 330px) { .codex-seq-2, .codex-seq-3 { grid-template-columns: 1fr; } .codex-seq-3 .codex-fig:first-child { width: 100%; } }
+/* ONE SMALL BOARD PER HABIT, THREE STEPS (owner and designer, 2026-11-30):
+   1 the problem, 2 the wrong way, 3 the right way; played by
+   /knighted/codex-stories.js. Only what matters is marked: the square the
+   lesson is about (gold), its doors (dotted gold), squares already visited
+   (blue), a blocked square (hatched), a Daily checkpoint (gold number), and
+   at the end of a step a big red ✕ or green ✓. No legend. */
+.codex-num { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--gold-gradient); color: var(--color-ink-on-gold); font: 700 16px/32px var(--font-head); text-align: center; }
+.story { margin-top: var(--s5); scroll-margin-top: 16px; }
+.story h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; }
+.story-rule { font: 600 clamp(17px, 2.6vw, 19px)/1.45 var(--font-head); color: var(--color-text-cream) !important; margin: 0 0 14px; }
+.story-card { max-width: 420px; margin: 0 auto; background: var(--color-surface); border: 1px solid var(--color-border-accent); border-radius: 16px; padding: 14px; }
+.story-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+.story-step { padding: 8px 4px; border-radius: 10px; border: 1px solid rgba(148,163,184,.35); background: transparent; color: var(--color-text-secondary); font: 600 13px/1.25 var(--font-body); cursor: pointer; }
+.story-step b { display: block; font-size: 15px; }
+.story-step:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.story-step.on[data-k="0"] { border-color: #EDC13C; color: #fff2c4; background: rgba(237,193,60,.12); }
+.story-step.on[data-k="1"] { border-color: #e5675c; color: #ffd1cc; background: rgba(229,103,92,.14); }
+.story-step.on[data-k="2"] { border-color: #57c785; color: #d6f5e2; background: rgba(87,199,133,.14); }
+.story-board { width: 100%; max-width: 300px; margin: 0 auto; padding: 5px; border-radius: 12px; background: #121a2e; border: 1px solid rgba(212,175,55,.25); }
+.story-board .kb-sq { position: relative; transition: background .35s ease, box-shadow .35s ease; }
+.story-board .kb-sq.target { box-shadow: inset 0 0 0 4px #EDC13C; background: rgba(237,193,60,.18); }
+.story-board .kb-sq.door { outline: 3px dotted #EDC13C; outline-offset: -6px; }
+.story-board .kb-sq.been { background: #484CD8; border-radius: 6px; outline: none; box-shadow: inset 0 0 0 2px #121a2e; }
+.story-board .kb-sq.marked.under::after { opacity: 0; }
+.story-board .kb-sq.target.been { box-shadow: inset 0 0 0 4px #EDC13C; }
+.story-board .kb-sq.blocked { background: repeating-linear-gradient(45deg, #2a2f3f 0 5px, #1b2030 5px 10px); }
+.story-board .kb-sq.blocked::before { content: "✕"; color: #8a94ab; font: 700 26px/1 var(--font-body); }
+.story-board .kb-sq.clue { box-shadow: inset 0 0 0 3px #EDC13C; }
+.story-board .kb-sq.clue::before { content: attr(data-clue); color: #EDC13C; font: 700 22px/1 var(--font-head); }
+.story-board .kb-sq.marked::before { content: none; }
+.story-board .kb-sq.good { box-shadow: inset 0 0 0 4px #57c785; background: rgba(87,199,133,.45); border-radius: 0; }
+.story-board .kb-sq.bad { box-shadow: inset 0 0 0 4px #e5675c; background: rgba(229,103,92,.45); border-radius: 0; }
+.story-board .kb-sq.marked::after { content: attr(data-mark); font: 800 34px/1 var(--font-body); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); z-index: 4; }
+.story-board .kb-arrow.ghost { stroke: rgba(243,232,210,.75); stroke-dasharray: .1 .09; animation: none; stroke-dashoffset: 0; }
+.story-board .kb-head.ghost { fill: rgba(243,232,210,.75); opacity: 1; animation: none; }
+.story-board .kb-arrow.bad { stroke: #e5675c; }
+.story-board .kb-head.bad { fill: #e5675c; }
+.story-board.kb-colours .kb-sq.l { background: rgba(255, 255, 255, 0.3); }
+.story-board.kb-colours .kb-sq.d { background: rgba(0, 0, 0, 0.6); }
+.story-board.kb-colours .kb-sq.been { background: #484CD8; }
+.story-say { margin: 12px 0 0; min-height: 4.4em; text-align: center; font: 500 16.5px/1.45 var(--font-body); color: #e2e8f0 !important; transition: opacity .2s ease; }
+.story-say b { color: var(--color-text-cream); }
+.story-say .r { color: #ff9b91; font-weight: 600; }
+.story-say .g { color: #8fe0b0; font-weight: 600; }
+@media (max-width: 420px) { .story-card { padding: 10px; } .story-step { font-size: 12px; } .story-step b { font-size: 14px; } .story-say { font-size: 15.5px; } .story-board .kb-sq.marked::after { font-size: 28px; } }
 .codex-tips { list-style: none; padding: 0 !important; margin: var(--s3) 0; display: grid; gap: 10px; }
 .codex-tip { display: flex; gap: 12px; align-items: flex-start; margin: 0 !important; }
 .codex-tip b { color: var(--color-text-cream); }
 .codex-tip-ico { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--color-border-accent); background: var(--color-surface-raised); display: flex; align-items: center; justify-content: center; color: var(--color-primary); }
 .codex-tip-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .codex-more { margin-top: var(--s5); text-align: center; color: var(--color-text-secondary) !important; }
-/* Coordinates: a1-style labels in the corner of the edge squares. */
-.kb-sq { position: relative; }
-.kb-rank, .kb-file { position: absolute; font: 600 calc(19cqw / var(--n, 8))/1 var(--font-body); font-style: normal; color: rgba(226, 232, 240, 0.55); pointer-events: none; }
-.kb-rank { left: 6%; top: 6%; }
-.kb-file { right: 7%; bottom: 5%; }
-/* The marks. */
-.kb-sq.next { box-shadow: inset 0 0 0 0.55cqw #57c785; background: rgba(87, 199, 133, 0.22); color: #c6f2d7; }
-.kb-sq.next.pick { background: rgba(87, 199, 133, 0.42); color: #fff; }
-.kb-sq.watch { outline: 2px dashed #EDC13C; outline-offset: -3px; color: #EDC13C; font-weight: 700; }
-.kb-sq.problem { outline: 2px solid #e5675c; outline-offset: -2px; color: #ffb3ab; background: rgba(229, 103, 92, 0.3); }
-.kb-sq.played.problem { background: #8a3a3a; }
-.kb-sq.missed { outline: 1.5px dashed rgba(229, 103, 92, 0.75); outline-offset: -4px; }
-.kb-sq.calm { outline: 1.5px dashed rgba(226, 232, 240, 0.45); outline-offset: -4px; }
-.kb-sq.blocked { background: repeating-linear-gradient(45deg, #2a2f3f 0 4px, #1b2030 4px 8px); }
-.kb-sq.blocked::after { content: "✕"; color: #7f8aa3; font-size: calc(45cqw / var(--n, 8)); }
-.kb-sq.clue { color: #EDC13C; font-weight: 700; outline: 2px solid #EDC13C; outline-offset: -2px; background: rgba(237, 193, 60, 0.12); }
-.kb-sq.count { color: rgba(243, 232, 210, 0.9); }
-.kb-sq.count.few { background: rgba(229, 103, 92, 0.38); color: #fff; }
-.kb-sq.count.lost { outline: 2px solid #EDC13C; outline-offset: -2px; }
-.kb-sq.count.watch { outline-style: dashed; }
-.kb-colours .kb-sq.l { background: rgba(255, 255, 255, 0.3); }
-.kb-colours .kb-sq.d { background: rgba(0, 0, 0, 0.6); }
-/* Arrow kinds: green (default) = a move to make; cream = the move played;
-   red dashed with an ✕ = a way in that is gone; gold = the only way in left. */
-.kb-arrow.move { stroke: #f3e8d2; }
-.kb-head.move { fill: #f3e8d2; }
-.kb-arrow.lost { stroke: #e5675c; stroke-dasharray: .14 .09; }
-.kb-head.lost { fill: #e5675c; }
-.kb-arrow.only { stroke: #EDC13C; }
-.kb-head.only { fill: #EDC13C; }
-.kb-cross { fill: none; stroke: #ff6b5e; stroke-width: .09; stroke-linecap: round; filter: drop-shadow(0 0 1px rgba(0,0,0,.9)); }
-.sw-line { flex: none; width: 26px; height: 26px; }
-.sw-line .kb-arrow { stroke-width: 2.4; }
-.sw-line .kb-arrow.lost { stroke-dasharray: 4 3; }
-.sw-line .kb-cross { stroke-width: 2.2; }
 
 /* ── Motion: subtle, and none for anyone who asks for none ───────────── */
 .fade-up { animation: fade-up 0.8s ease both; }
