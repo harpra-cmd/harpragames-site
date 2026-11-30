@@ -212,7 +212,7 @@
     <p>The knight's graph is a happy exception. It has so much regular structure that a tour can be built very quickly, on every square board from 5×5 up and on most rectangular boards big enough to have one, in time that grows only in step with the number of squares, by splitting a big board into small pieces, touring each piece and stitching the pieces together (Conrad and colleagues, 1994; Parberry, 1997).</p>
 
     <h2 id="solving">Solving strategies</h2>
-    <p class="callout">Want to get better at solving by hand? <a href="/knighted/how-to-solve"><strong>The Knight's Codex</strong></a> puts the habits, the rule and tips for Knighted! in one place.</p>
+    <p class="callout">Want to get better at solving by hand? <a href="/knighted/how-to-solve"><strong>The Knight's Codex</strong></a> walks through each habit on a real board.</p>
     <h3>Warnsdorff's rule</h3>
     <p class="callout">Always jump to the square that has the <strong>fewest</strong> onward moves left.</p>
     <p>The idea is to visit the hard-to-reach squares first, while you still can, and leave the well-connected middle for later. Warnsdorff's rule is a <strong>heuristic</strong>: a rule of thumb that usually works, not a guaranteed solution.</p>
@@ -236,7 +236,7 @@
     <h3>Tips for solving by hand</h3>
     <ul>
         <li><b>Work the edges first.</b> Start on an edge or in a corner, and sweep around the rim before heading for the middle.</li>
-        <li><b>Never strand a corner.</b> When a corner has only one way in left, go there soon, or it will have to be your very last square.</li>
+        <li><b>Pass through corners.</b> A corner has only two ways in, so the knight must enter by one and leave by the other. When you land next to a corner and its other neighbour is still free, go into the corner next; otherwise it can only be your very last square.</li>
         <li><b>Count the ways in.</b> Unless the knight can jump to it right now, a square with just one unvisited neighbour can only be your final square, and you can only have one of those.</li>
         <li><b>Save the middle for last.</b> Central squares are the easiest to get in and out of, so they usually make the best squares to finish on, as long as you don't cut part of the board off.</li>
         <li><b>Step back further.</b> When you hit a dead end, the mistake is usually several moves back. Undo a few moves, not just one.</li>
