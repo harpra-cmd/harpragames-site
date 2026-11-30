@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Knight's Codex: How to Solve the Knight's Tour | Knighted!</title>
+<meta name="description" content="How to solve the Knight's Tour by hand: five habits that work, Warnsdorff's rule step by step, and tips for Knighted!'s Classic boards and Daily Puzzles.">
+<link rel="canonical" href="https://harpragames.com/knighted/how-to-solve">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Harpra Games">
+<meta property="og:url" content="https://harpragames.com/knighted/how-to-solve">
+<meta property="og:title" content="The Knight's Codex: how to solve the Knight's Tour">
+<meta property="og:description" content="Five habits, one rule and a few tricks for touring every square of the board.">
+<meta property="og:image" content="https://harpragames.com/knighted/og-knighted.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Knighted!: one knight, 64 squares, no square twice.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1020">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "The Knight's Codex: how to solve the Knight's Tour",
+ "description": "How to solve the Knight's Tour by hand: five habits, Warnsdorff's rule step by step, and tips for Knighted!'s Classic boards and Daily Puzzles.",
+ "image": "https://harpragames.com/knighted/og-knighted.jpg",
+ "url": "https://harpragames.com/knighted/how-to-solve",
+ "datePublished": "2026-11-30",
+ "dateModified": "2026-11-30",
+ "about": [{ "@type": "Thing", "name": "Knight's tour", "sameAs": "https://en.wikipedia.org/wiki/Knight%27s_tour" }],
+ "author": { "@type": "Organization", "name": "Harpra Games", "url": "https://harpragames.com/" },
+ "publisher": { "@type": "Organization", "@id": "https://harpragames.com/#org", "name": "Harpra Games", "logo": { "@type": "ImageObject", "url": "https://harpragames.com/brand/harpra-logo.png" } }
+}
+</script>
+<link rel="icon" href="/knighted/favicon.ico" sizes="any">
+<link rel="icon" href="/knighted/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/knighted/apple-touch-icon.png">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!--
+  THE KNIGHT'S CODEX -- how to solve the Knight's Tour, for players (owner,
+  2026-11-30: testers asked how to get better, especially at Classic, and the
+  strategies sat seventh on the long Knight's Tour page, behind the history and
+  the maths, with the hand-solving tips last). This page is the one place for
+  them, in the order a player needs them, and the app links straight here
+  (How to play, and the Guide).
+
+  WHAT THE APP DOES IS CHECKED AGAINST THE CODE: the green numbers are the move
+  number each legal square would be (board.js, Settings -> Next Move Hints);
+  hold Undo or Redo to step quickly (the Guide's Fast Undo/Redo tile); Hint ->
+  Check your path, Guide me, Show me and their costs (docs/GAME_OVERVIEW.md
+  section 7: two free checks a game, Guide me and Show me an ad each for free
+  players, nothing for Premium); help never counts as a win; press and hold an
+  empty Daily square to pencil a guess or reveal a clue. The knight changes
+  square colour on every move: a fact of the board, so it needs no source.
+  Warnsdorff (1823) is sourced on the Knight's Tour page. The worked board is
+  copied from that page: change both together.
+
+  EVERY BOARD IS COMPUTED, NOT DRAWN (owner, 2026-11-30: make it visual). The
+  opening is Warnsdorff from a1 on 6x6; the heat maps count real knight moves
+  (the obstacle one with c4 and d3 blocked); the dead end is a 5x5 tour that
+  always takes the MOST onward moves, and its gold square is the first move
+  from which an exhaustive search finds no tour; the colour route is four
+  real knight moves. The page was generated once by a script; edit this file
+  directly now, and recompute any board you change.
+-->
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/brand/harpra-icon-180.png" alt="" width="30" height="30"><span>Harpra Games</span></a>
+        <nav class="site-nav" aria-label="Main"><a href="/getknighted">&larr; Knighted!</a></nav>
+    </div>
+</header>
+
+<main>
+<article class="doc tour-doc codex">
+    <div class="doc-head">
+        <p class="eyebrow">Solving strategies</p>
+        <h1>The Knight's Codex</h1>
+        <p class="lede">How to tour every square of the board. Five habits, one rule and a few tricks, each shown on a board, from your first Classic tour to an Insane Daily.</p>
+    </div>
+
+    <nav class="codex-toc" aria-label="On this page">
+        <a href="#habits">Five habits</a><a href="#rule">The one rule</a><a href="#classic">Classic</a><a href="#daily">Daily</a><a href="#stuck">When you're stuck</a>
+    </nav>
+
+    <h2 id="habits">Five habits for solving by hand</h2>
+    <p>Most tours fail the same way: a corner or an edge gets cut off early, and you only find out many moves later.</p>
+    <ol class="codex-cards">
+        <li class="codex-card"><div class="codex-card-board"><div class="kb kb-small" role="img" aria-label="A tour opening from the corner: the first 14 squares run around the edge of a 6 by 6 board."><div class="kb-in" style="--n:6"><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l played">4</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played">3</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played">5</span><span class="kb-sq l played current"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played">9</span><span class="kb-sq l played">2</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played">13</span><span class="kb-sq l played">6</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l played">8</span><span class="kb-sq d played">11</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played">1</span><span class="kb-sq l played">10</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played">7</span><span class="kb-sq l played">12</span><span class="kb-knight" style="--x:5;--y:1" aria-hidden="true">&#9822;</span></div></div></div><div class="codex-card-text"><b>Work the edges first.</b><p>Start in a corner and circle the outside while those squares still have ways in. These 14 opening moves go all the way round and leave the middle four squares untouched.</p></div></li>
+        <li class="codex-card"><div class="codex-card-board"><div class="kb kb-small" role="img" aria-label="The corner a1 has two ways in, b3 and c2. b3 is already visited, so the knight goes to c2 and then into the corner."><div class="kb-in" style="--n:6"><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"></span><span class="kb-sq l played"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l cand pick"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d warn">!</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played current"></span><span class="kb-sq l"></span><svg class="kb-ov" viewBox="0 0 6 6" aria-hidden="true"><polyline class="kb-arrow still" points="4.14,5.5 2.5,5.5 2.5,5.02"/><polygon class="kb-head still" points="2.5,4.84 2.6,5.08 2.4,5.08"/><polyline class="kb-arrow still" points="2.14,4.5 0.5,4.5 0.5,4.98"/><polygon class="kb-head still" points="0.5,5.16 0.4,4.92 0.6,4.92"/></svg><span class="kb-knight" style="--x:4;--y:5" aria-hidden="true">&#9822;</span></div></div></div><div class="codex-card-text"><b>Never strand a corner.</b><p>A corner has only two ways in. One is already used (blue), so the green square is its last way in: go there now, then into the corner (gold).</p></div></li>
+        <li class="codex-card"><div class="codex-card-board"><div class="kb kb-small" role="img" aria-label="The edge square a4 has only one unvisited neighbour left, c3. Unless the knight can jump to it now, it can only be the last square."><div class="kb-in" style="--n:6"><span class="kb-sq l"></span><span class="kb-sq d played"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played"></span><span class="kb-sq l"></span><span class="kb-sq d played current"></span><span class="kb-sq l"></span><span class="kb-sq l bad">1</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d cand"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"></span><span class="kb-sq d played"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-knight" style="--x:4;--y:1" aria-hidden="true">&#9822;</span></div></div></div><div class="codex-card-text"><b>Count the ways in.</b><p>The red square has one unvisited neighbour left (green). Unless you can jump to it now, it can only be your <i>last</i> square, and you only get one of those.</p></div></li>
+        <li class="codex-card"><div class="codex-card-board"><div class="kb kb-mid" role="img" aria-label="How many moves a knight has from each square of an empty board: 2 in the corners, 3 and 4 along the edges, up to 8 in the middle."><div class="kb-in" style="--n:8"><span class="kb-sq l heat h2">2</span><span class="kb-sq d heat h3">3</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h4">4</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h4">4</span><span class="kb-sq l heat h3">3</span><span class="kb-sq d heat h2">2</span><span class="kb-sq d heat h3">3</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h6">6</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h6">6</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h4">4</span><span class="kb-sq l heat h3">3</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h6">6</span><span class="kb-sq l heat h8">8</span><span class="kb-sq d heat h8">8</span><span class="kb-sq l heat h8">8</span><span class="kb-sq d heat h8">8</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h4">4</span><span class="kb-sq d heat h4">4</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h8">8</span><span class="kb-sq l heat h8">8</span><span class="kb-sq d heat h8">8</span><span class="kb-sq l heat h8">8</span><span class="kb-sq d heat h6">6</span><span class="kb-sq l heat h4">4</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h6">6</span><span class="kb-sq l heat h8">8</span><span class="kb-sq d heat h8">8</span><span class="kb-sq l heat h8">8</span><span class="kb-sq d heat h8">8</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h4">4</span><span class="kb-sq d heat h4">4</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h8">8</span><span class="kb-sq l heat h8">8</span><span class="kb-sq d heat h8">8</span><span class="kb-sq l heat h8">8</span><span class="kb-sq d heat h6">6</span><span class="kb-sq l heat h4">4</span><span class="kb-sq l heat h3">3</span><span class="kb-sq d heat h4">4</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h6">6</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h6">6</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h3">3</span><span class="kb-sq d heat h2">2</span><span class="kb-sq l heat h3">3</span><span class="kb-sq d heat h4">4</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h4">4</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h3">3</span><span class="kb-sq l heat h2">2</span></div></div></div><div class="codex-card-text"><b>Save the middle for last.</b><p>Each number is how many moves a knight has from that square: 2 in a corner, 8 in the middle. Visit the low numbers first.</p></div></li>
+        <li class="codex-card"><div class="codex-card-board"><div class="kb kb-small" role="img" aria-label="Stuck at move 14 with squares left unvisited. The real mistake was move 4: from there no tour could be finished."><div class="kb-in" style="--n:5"><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played">12</span><span class="kb-sq l played">7</span><span class="kb-sq d played mistake">4</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played">2</span><span class="kb-sq l played">11</span><span class="kb-sq d played">8</span><span class="kb-sq l played">5</span><span class="kb-sq d"></span><span class="kb-sq l played">13</span><span class="kb-sq d played">6</span><span class="kb-sq l played">3</span><span class="kb-sq d played">10</span><span class="kb-sq l played">1</span><span class="kb-sq d"></span><span class="kb-sq l played">9</span><span class="kb-sq d played current bad"></span><span class="kb-sq l"></span><span class="kb-knight" style="--x:3;--y:4" aria-hidden="true">&#9822;</span></div></div></div><div class="codex-card-text"><b>Step back further.</b><p>Stuck at move 14 (red), but the real mistake was move 4 (gold): no tour could be finished from there. Undo a few moves, not just one.</p></div></li>
+    </ol>
+
+    <h2 id="rule">The one rule worth remembering</h2>
+    <p class="callout codex-rule">Always jump to the square with the <strong>fewest</strong> onward moves.</p>
+    <p><strong>Warnsdorff's rule</strong> (1823) puts all five habits in one line: the squares with the fewest ways out are the ones about to be cut off.</p>
+    <div class="tour-worked">
+        <figure class="tour-worked-board">
+            <div class="kb kb-mid" role="img" aria-label="Warnsdorff's rule, step by step: the knight on c1 can reach a2 (2 onward moves), d3 (7 onward moves), e2 (5 onward moves). It jumps to a2, the square with the fewest."><div class="kb-in" style="--n:8"><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"></span><span class="kb-sq l played"></span><span class="kb-sq d"></span><span class="kb-sq l cand">7</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l cand pick">2</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l cand">5</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d played"></span><span class="kb-sq l"></span><span class="kb-sq d played current"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><svg class="kb-ov" viewBox="0 0 8 8" aria-hidden="true"><polyline class="kb-arrow still" points="2.14,7.5 0.5,7.5 0.5,7.02"/><polygon class="kb-head still" points="0.5,6.84 0.6,7.08 0.4,7.08"/></svg><span class="kb-knight" style="--x:2;--y:7" aria-hidden="true">&#9822;</span></div></div>
+            <figcaption class="tour-cap">Indigo: already visited. Green: each square’s onward moves</figcaption>
+        </figure>
+        <ol class="tour-steps">
+            <li><b>List the moves:</b> the knight can reach the three green squares.</li>
+            <li><b>Count onward moves</b> from each: 2, 7 and 5.</li>
+            <li><b>Pick the fewest:</b> the square marked 2, on the edge.</li>
+            <li><b>Repeat</b> from every new square.</li>
+        </ol>
+    </div>
+    <p><b>A tie?</b> Pick the square nearer an edge or corner. If it leads to a dead end, come back and take the other.</p>
+
+    <h2 id="classic">Playing Classic</h2>
+    <ul class="codex-cards">
+        <li class="codex-card"><div class="codex-card-board"><div class="kb kb-small" role="img" aria-label="A 6 by 6 board with two blocked squares. The squares a knight could reach them from lose a way in, and several drop to 2 or fewer."><div class="kb-in" style="--n:6"><span class="kb-sq l heat h2">2</span><span class="kb-sq d heat h2 low">2</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h3 low">3</span><span class="kb-sq l heat h3">3</span><span class="kb-sq d heat h2">2</span><span class="kb-sq d heat h2 low">2</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h5 low">5</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h2 low">2</span><span class="kb-sq l heat h3">3</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h5 low">5</span><span class="kb-sq l blocked"></span><span class="kb-sq d heat h8">8</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h3 low">3</span><span class="kb-sq d heat h3 low">3</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h8">8</span><span class="kb-sq l blocked"></span><span class="kb-sq d heat h5 low">5</span><span class="kb-sq l heat h4">4</span><span class="kb-sq l heat h3">3</span><span class="kb-sq d heat h2 low">2</span><span class="kb-sq l heat h6">6</span><span class="kb-sq d heat h5 low">5</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h2 low">2</span><span class="kb-sq d heat h2">2</span><span class="kb-sq l heat h3">3</span><span class="kb-sq d heat h3 low">3</span><span class="kb-sq l heat h4">4</span><span class="kb-sq d heat h2 low">2</span><span class="kb-sq l heat h2">2</span></div></div></div><div class="codex-card-text"><b>Obstacles make new corners.</b><p>Two blocked squares (✕) take a way in from 14 squares around them (gold), and 6 of those drop to just 2, like a corner. Visit them early.</p></div></li>
+    </ul>
+    <ul class="codex-tips">
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></span><div><b>Green numbers are your legal moves.</b> Each shows the move number that square would be. Counting onward moves is up to you. Turn them off in Settings → Next Move Hints for a challenge.</div></li>
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4h16"/><path d="M8 8h3v3H8z"/></svg></span><div><b>Learning? Start in a corner.</b> The hardest square is done at move 1.</div></li>
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><div><b>Bigger boards, same habits.</b> Edges first, middle last, from 6×6 to 12×12.</div></li>
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><div><b>Hold Undo</b> to step back many moves at once; hold Redo to replay them.</div></li>
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg></span><div><b>Hint → Check your path</b> tells you if your tour can still be finished, and where it went wrong. <i>Guide me</i> lights up each right move; <i>Show me</i> plays the solution. Free players get 2 checks a game, and Guide me and Show me cost an ad each; with Premium they are all free. A guided board doesn’t count as a win, and your own game is always given back.</div></li>
+    </ul>
+
+    <h2 id="daily">Playing the Daily Puzzle</h2>
+    <ul class="codex-cards">
+        <li class="codex-card"><div class="codex-card-board"><div class="kb kb-small kb-colours" role="img" aria-label="The knight is on move 12. Checkpoint 15 is three moves away, and every knight move changes square colour, so after three moves the knight is on the other colour."><div class="kb-in" style="--n:6"><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l clue">15</span><span class="kb-sq d"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d ghost">14</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l ghost">13</span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><span class="kb-sq d played">12</span><span class="kb-sq l"></span><span class="kb-sq d"></span><span class="kb-sq l"></span><svg class="kb-ov" viewBox="0 0 6 6" aria-hidden="true"><polyline class="kb-arrow still" points="2.5,5.14 2.5,3.5 2.98,3.5"/><polygon class="kb-head still" points="3.16,3.5 2.92,3.6 2.92,3.4"/><polyline class="kb-arrow still" points="3.86,3.5 5.5,3.5 5.5,3.02"/><polygon class="kb-head still" points="5.5,2.84 5.6,3.08 5.4,3.08"/><polyline class="kb-arrow still" points="5.5,2.14 5.5,0.5 5.02,0.5"/><polygon class="kb-head still" points="4.84,0.5 5.08,0.4 5.08,0.6"/></svg><span class="kb-knight" style="--x:2;--y:5" aria-hidden="true">&#9822;</span></div></div></div><div class="codex-card-text"><b>Use the colours.</b><p>A knight always lands on the opposite colour. From a dark square, 3 moves later it is on a light one, so checkpoint 15 must be light. If it isn’t, you’re off track.</p></div></li>
+    </ul>
+    <ul class="codex-tips">
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><div><b>Checkpoints are fixed.</b> Each numbered square must be reached at exactly that move. Every Daily has one solution, and the checkpoints steer you to it.</div></li>
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><div><b>Plan toward the next one.</b> Before each move, ask: can I still land on the next checkpoint at exactly its move?</div></li>
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6 9 12l6 6"/></svg></span><div><b>Work backwards too.</b> The square before a checkpoint must be one knight’s move away from it.</div></li>
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg></span><div><b>Pencil in your ideas.</b> Press and hold an empty square to pencil a guess, or reveal a clue.</div></li>
+    </ul>
+
+    <h2 id="stuck">When you're stuck</h2>
+    <ul class="codex-tips">
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span><div><b>Find the trap.</b> Two squares with one way in each? You can only finish on one, so the mistake is earlier.</div></li>
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6 9 12l6 6"/></svg></span><div><b>Go back to the last real choice</b> and take the other option.</div></li>
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg></span><div><b>Check, don’t guess.</b> <i>Check your path</i> finds the exact move that went wrong.</div></li>
+        <li class="codex-tip"><span class="codex-tip-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M3 3h4M3 3v4M21 21h-4M21 21v-4"/></svg></span><div><b>Practise small.</b> A 6×6 Classic board teaches the same habits in a quarter of the time.</div></li>
+    </ul>
+
+    <p class="codex-more">Curious where the puzzle comes from? Read <a href="/knighted/knights-tour">What is the Knight's Tour?</a>: its history, the maths, and how computers solve it.</p>
+
+    <section class="card tour-cta" aria-labelledby="h-try">
+        <h2 id="h-try">Put the Codex to the test</h2>
+        <img src="/knighted/knighted-logo.webp" alt="Knighted!" width="260" height="144">
+        <p><strong>Knighted!</strong> puts the knight's tour in your pocket: a new <strong>Daily Puzzle</strong> every day at five levels from Easy to Insane, and <strong>Classic</strong> tours on boards from 6&times;6 to 12&times;12, with or without obstacles.</p>
+        <div class="btn-row">
+            <span class="store-soon is-soon js-play-prelaunch" aria-disabled="true"><span>Google Play</span>Coming soon to</span>
+            <a class="store-badge js-play-live hidden" data-count="codex-google-play" href="https://play.google.com/store/apps/details?id=com.knighted.app&amp;referrer=utm_source%3Dsite"><img src="/knighted/google-play-badge.svg" alt="Get it on Google Play" width="190" height="56"></a>
+            <a class="store-soon js-appstore is-soon" data-count="codex-app-store" aria-disabled="true"><span>App Store</span>Coming soon to</a>
+        </div>
+        <p class="store-note">Free to play. No account needed.</p>
+        <div class="btn-row"><a class="btn btn-primary" data-count="codex-explore-knighted" href="/getknighted">Explore Knighted!</a></div>
+    </section>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <span>© 2026 Harpra Games</span>
+        <nav aria-label="Footer"><a href="/getknighted">Knighted!</a><a href="/knighted/knights-tour">The Knight's Tour</a><a href="/knighted/how-to-solve" aria-current="page">How to Solve</a><a href="/knighted/support">Help &amp; Support</a><a href="/knighted/privacy">Privacy Policy</a><a href="mailto:support@harpragames.com">support@harpragames.com</a></nav>
+        <p class="legal">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    </div>
+</footer>
+<script src="/analytics.js"></script>
+<script>
+// The store row: the same launch switches as /getknighted and the Knight's
+// Tour page (flip all three together, site/README.md).
+(function () {
+    var APP_STORE = '';    // set when the iPhone app is live
+    var PLAY_LIVE = false; // true the day the Play listing is public
+    var all = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+    if (PLAY_LIVE) {
+        all('.js-play-live', function (e) { e.classList.remove('hidden'); });
+        all('.js-play-prelaunch', function (e) { e.classList.add('hidden'); });
+    }
+    if (APP_STORE) all('.js-appstore', function (a) {
+        a.href = APP_STORE; a.classList.remove('is-soon'); a.removeAttribute('aria-disabled');
+        a.textContent = 'Download on the App Store';
+    });
+})();
+</script>
+</body>
+</html>

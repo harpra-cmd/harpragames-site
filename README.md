@@ -17,6 +17,7 @@ the code (comments at the top of each page say where).
 | `/` (`index.html`) | Harpra Games home — no game links in its header or footer (everything about Knighted! is reached through the featured card); two sections: the studio (logo, promise, philosophy), then one featured box holding everything about Knighted! (its board, three cards, the invitation) |
 | `/getknighted` (`getknighted.html`) | **The Knighted! page and the store chooser.** Every share link and the card QR point here (`src/sharelink.js`). **This address must never change or break.** Phones arriving from outside the site go straight to their store; iPhones see "Coming soon" until `APP_STORE` is set |
 | `/knighted/knights-tour` | "What is the Knight's Tour?": how the knight moves, open vs closed, history, the maths, solving strategies and facts (every claim sourced, list at the foot), with boards in the app's own look, a tour played Guide me style with play/pause/step/restart, the knight's graph, a Warnsdorff worked example and five FAQs (also FAQPage structured data: change both together); the search-friendly way into Knighted! (2026-10-26, rewritten to the content brief 2026-11-17). Has its own store row with the same `PLAY_LIVE` / `APP_STORE` switches |
+| `/knighted/how-to-solve` | **The Knight's Codex**: how to solve the Knight's Tour, for players (owner, 2026-11-30): five habits for solving by hand, Warnsdorff's rule with the same worked board as the Knight's Tour page (change both together), playing Classic, playing the Daily (checkpoints, square colours, pencil), when you're stuck. App claims checked against the code (comment at the top). The app links here from How to play and the Guide. Same store switches as the other two pages |
 | `/knighted/support` | Help & Support (Apple requires a support URL) |
 | `/knighted/privacy` | The privacy policy both stores link to, and `PRIVACY_POLICY_URL` in `src/ui.js`. Source draft: `docs/PRIVACY_POLICY.md` — change both together |
 | `/app-ads.txt` | AdMob's file: one line for publisher pub-6410707045255857 (covers Android and iPhone) |
@@ -73,6 +74,10 @@ not yet (it can import the site from Search Console in one click).
    Google Play", and Android phones arriving from a share or QR go straight to Play.
    (Until then the listing answers "not found", so neither happens.)
 2. In `knighted/support.html`, "Which phones can play?": say it is on Google Play.
+2a. In `getknighted.html`, send on **only share links and QR scans** (owner, 2026-11-28): `sendOn`
+   also requires `src` (the `?src=` every card and QR carries), so a phone that typed the address
+   or came from a link with no referrer (a social bio, an email) sees the page and its store
+   buttons instead of being sent straight to the store. Cards and QR keep going straight on.
    Same on the home page (`index.html`): the line under "Explore Knighted!" (Coming soon...).
 3. Publish, and open `/getknighted` on an Android phone to see it reach the listing.
 

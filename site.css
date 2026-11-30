@@ -495,6 +495,52 @@ main { flex: 1; }
 .sources h2 { font: 700 14px/1.3 var(--font-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-primary); }
 .sources li, .sources p { font-size: 14px; color: var(--color-text-secondary); }
 
+/* ── The Knight's Codex (/knighted/how-to-solve) ─────────────────────── */
+/* Jump links under the title: one row of gold-edged pills, wrapping on a phone. */
+.codex-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 var(--s4); }
+.codex-toc a { padding: 7px 14px; border: 1px solid var(--color-border-accent); border-radius: 999px; background: var(--color-surface); color: var(--color-text-cream); font: 600 14px/1.2 var(--font-body); text-decoration: none; }
+.codex-toc a:hover { border-color: var(--color-primary); }
+.codex h2 { scroll-margin-top: 16px; }
+/* A tip with its board: the board beside the words, numbered in a gold coin
+   when the list is ordered (the five habits). Stacked on a narrow phone. */
+.codex-cards { list-style: none; counter-reset: habit; padding: 0 !important; margin: var(--s3) 0; display: grid; gap: 12px; }
+.codex-card { counter-increment: habit; display: grid; grid-template-columns: minmax(130px, 42%) 1fr; gap: 16px; align-items: center; margin: 0 !important; padding: 14px; background: var(--color-surface); border: 1px solid var(--color-border-accent); border-radius: var(--radius-panel); }
+.codex-card-board .kb { max-width: 260px; padding: 4px; }
+.codex-card-text b { display: block; font: 600 18px/1.3 var(--font-head); color: var(--color-text-cream); margin-bottom: 4px; }
+ol.codex-cards .codex-card-text b::before { content: counter(habit); display: inline-block; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: var(--gold-gradient); color: var(--color-ink-on-gold); font: 700 14px/26px var(--font-head); text-align: center; vertical-align: 1px; }
+.codex-card-text p { margin: 0; font-size: 16px; color: var(--color-text-secondary) !important; }
+@media (max-width: 460px) { .codex-card { grid-template-columns: 1fr; gap: 10px; } .codex-card-board .kb { max-width: 240px; } }
+/* Short tips with a line icon in a gold-edged coin. */
+.codex-tips { list-style: none; padding: 0 !important; margin: var(--s3) 0; display: grid; gap: 10px; }
+.codex-tip { display: flex; gap: 12px; align-items: flex-start; margin: 0 !important; }
+.codex-tip b { color: var(--color-text-cream); }
+.codex-tip-ico { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--color-border-accent); background: var(--color-surface-raised); display: flex; align-items: center; justify-content: center; color: var(--color-primary); }
+.codex-tip-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.codex-rule { font-size: 19px; }
+.codex-more { margin-top: var(--s5); text-align: center; color: var(--color-text-secondary) !important; }
+/* Board marks for the Codex: a corner at risk (gold, dashed), a square that
+   can only be last (red), the move that really went wrong (gold ring), a
+   blocked square, moves still to come (faint), a Daily checkpoint (gold
+   number, as the app's clues), and the onward-move heat map: warm = few ways
+   out (visit first), cool indigo = many (save for last). */
+.kb-sq.warn { outline: 2px dashed #EDC13C; outline-offset: -3px; color: #EDC13C; }
+.kb-sq.bad { outline: 2px solid #e5675c; outline-offset: -2px; color: #ff9b91; background: rgba(229, 103, 92, 0.18); }
+.kb-sq.played.bad { background: #8a3a3a; }
+.kb-sq.mistake { outline: 2px solid #EDC13C; outline-offset: -2px; color: #fff2c4; background: #6a5a1f; }
+.kb-sq.blocked { background: repeating-linear-gradient(45deg, #2a2f3f 0 4px, #1b2030 4px 8px); }
+.kb-sq.blocked::after { content: "✕"; color: #7f8aa3; font-size: calc(45cqw / var(--n, 8)); }
+.kb-sq.ghost { color: rgba(243, 232, 210, 0.75); box-shadow: inset 0 0 0 0.45cqw rgba(87, 199, 133, 0.6); }
+.kb-sq.clue { color: #EDC13C; font-weight: 700; outline: 2px solid #EDC13C; outline-offset: -2px; }
+.kb-colours .kb-sq.l { background: rgba(255, 255, 255, 0.3); }
+.kb-colours .kb-sq.d { background: rgba(0, 0, 0, 0.6); }
+.kb-sq.heat { font-size: calc(32cqw / var(--n, 8)); }
+.kb-sq.h0, .kb-sq.h1, .kb-sq.h2 { background: rgba(229, 103, 92, 0.42); }
+.kb-sq.h3 { background: rgba(237, 160, 60, 0.36); }
+.kb-sq.h4 { background: rgba(237, 193, 60, 0.24); }
+.kb-sq.h5, .kb-sq.h6 { background: rgba(72, 76, 216, 0.36); }
+.kb-sq.h7, .kb-sq.h8 { background: rgba(72, 76, 216, 0.62); }
+.kb-sq.heat.low { outline: 2px solid #EDC13C; outline-offset: -2px; color: #fff2c4; }
+
 /* ── Motion: subtle, and none for anyone who asks for none ───────────── */
 .fade-up { animation: fade-up 0.8s ease both; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
