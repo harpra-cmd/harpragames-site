@@ -15,7 +15,7 @@ the code (comments at the top of each page say where).
 | Path | What it is |
 |---|---|
 | `/` (`index.html`) | Harpra Games home — no game links in its header or footer (everything about Knighted! is reached through the featured card); two sections: the studio (logo, promise, philosophy), then one featured card for Knighted! (its board and one Explore button; the features live on /getknighted, 2026-11-30) |
-| `/getknighted` (`getknighted.html`) | **The Knighted! page and the store chooser.** Every share link and the card QR point here (`src/sharelink.js`). **This address must never change or break.** Phones arriving from outside the site go straight to their store; iPhones see "Coming soon" until `APP_STORE` is set |
+| `/getknighted` (`getknighted.html`) | **The Knighted! page and the store chooser.** Every share link and the card QR point here (`src/sharelink.js`). **This address must never change or break.** Phones arriving from a share link or QR scan go straight to their store; everyone else sees the page with both store badges |
 | `/knighted/knights-tour` | "What is the Knight's Tour?": how the knight moves, open vs closed, history, the maths, solving strategies and facts (every claim sourced, list at the foot), with boards in the app's own look, a tour played Guide me style with play/pause/step/restart, the knight's graph, a Warnsdorff worked example and two FAQs, only what the article does not already answer (also FAQPage structured data: change both together); practical solving is the Codex's; the search-friendly way into Knighted! (2026-10-26, rewritten to the content brief 2026-11-17). Has its own store row with the same `PLAY_LIVE` / `APP_STORE` switches |
 | (one job per page, owner and designer 2026-11-30) | Home introduces the studio; Get Knighted! sells the game; the Knight's Tour explains the puzzle; the Codex teaches solving; Help & Support answers questions about the app; Privacy explains data. Say a thing on the page whose job it is, and link to it from the others |
 | `/knighted/how-to-solve` | **The Knight's Codex**: eight solving habits for players, each one small animated board in three steps (the problem, the wrong way, the right way), played by `knighted/codex-stories.js` from the page's JSON block. **Run `node scripts/check-codex.mjs` before publishing it**: every hop and claim is verified. The app will link here from How to play and the Guide |
@@ -70,27 +70,31 @@ the sitemap live there. After a new or rewritten page, resubmit
 `sitemap.xml` and use URL inspection, Request indexing. Bing Webmaster Tools:
 not yet (it can import the site from Search Console in one click).
 
-## When the Play listing goes public (Android launch day)
-1. In `getknighted.html` **and `knighted/knights-tour.html`** set `PLAY_LIVE = true`: Google's badge replaces "Coming soon to
-   Google Play", and Android phones arriving from a share or QR go straight to Play.
-   (Until then the listing answers "not found", so neither happens.)
-2. In `knighted/support.html`, "Which phones can play?": say it is on Google Play.
-2a. In `getknighted.html`, send on **only share links and QR scans** (owner, 2026-11-28): `sendOn`
-   also requires `src` (the `?src=` every card and QR carries), so a phone that typed the address
-   or came from a link with no referrer (a social bio, an email) sees the page and its store
-   buttons instead of being sent straight to the store. Cards and QR keep going straight on.
-   Same on the home page (`index.html`): the line under "Explore Knighted!" (Coming soon...).
-3. Publish, and open `/getknighted` on an Android phone to see it reach the listing.
+## Launch day (both stores, 2026-12-02; planned for 12-07, moved up once Apple approved) -- PREPARED 2026-12-01
+The launch edits are already made in this folder (do NOT publish them early):
+- `getknighted.html`, `knighted/knights-tour.html`, `knighted/how-to-solve.html`:
+  `PLAY_LIVE = true` and `APP_STORE = 'https://apps.apple.com/app/id6834007501'`.
+  Google's badge and Apple's badge (`knighted/app-store-badge.svg`: Apple's own
+  "Download on the App Store" badge from its badge tool, unaltered, black, US
+  English) replace the two "Coming soon" buttons, and the footers carry Apple's
+  trademark line beside Google's.
+- `getknighted.html` sends on **only share links and QR scans** (owner,
+  2026-11-28): `sendOn` requires `src` (the `?src=` every card and QR
+  carries), so a typed address or a link with no `?src=` (a social bio, an
+  email) sees the page and its store buttons.
+- Home (`index.html`): "Free on Google Play and the App Store." Help
+  (`knighted/support.html`), "Which phones can play?": both stores, linked.
+- `sitemap.xml`: those five pages dated 2026-12-02.
+- Proved by `docs/qa/site-launch/check.mjs` (QR and share links reach each store;
+  typed visits, desktops and the other two pages show both badges).
 
-## When the iPhone app launches
-Set `APP_STORE` in `getknighted.html` and `knighted/knights-tour.html` to the App Store URL (with Apple's
-campaign token, so the arrival tags reach App Store Connect). Nothing in the
-app changes.
+On the day, **after both listings open in a browser**: copy the changed files to
+`harpra-cmd/harpragames-site` and push; scan a share card's QR with an Android
+phone and an iPhone (each should land on its store); resubmit `sitemap.xml` in
+Search Console. Optional later: Apple's campaign token (`?pt=...&ct=...` from App
+Store Connect, App Analytics) on `APP_STORE`, so arrivals are tagged there too.
 
 ## Still to do
-- **At iPhone launch:** swap the "Coming soon / App Store" button for Apple's official
-  "Download on the App Store" badge (Apple's badge tool) and add Apple's trademark
-  line to the footer. Apple allows the badge only once the app is live.
 - A completion/medal screenshot (the harness has no finished-board route yet).
 
 ## Preview locally

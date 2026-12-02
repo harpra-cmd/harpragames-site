@@ -319,9 +319,10 @@ main { flex: 1; }
 
 /* Store badges. Google Play: Google's official badge, unaltered
    (knighted/google-play-badge.svg, from its Partner Marketing Hub; at least
-   28px tall, on a plain background). App Store: Apple allows its badge only
-   once the app is live, so until then a plain button of the same size and
-   shape says "Coming soon" -- no Apple artwork. */
+   28px tall, on a plain background). App Store: Apple's official badge,
+   unaltered (knighted/app-store-badge.svg, from Apple's badge tool), the
+   same 56px height; Apple allows it only once the app is live, so before
+   that a plain button of the same size and shape says "Coming soon". */
 .store-badge { display: inline-block; line-height: 0; border-radius: 9px; }
 .store-badge img { height: 56px; width: auto; }
 .store-soon {

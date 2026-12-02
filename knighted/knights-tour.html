@@ -233,9 +233,10 @@
         <div class="btn-row">
             <span class="store-soon is-soon js-play-prelaunch" aria-disabled="true"><span>Google Play</span>Coming soon to</span>
             <a class="store-badge js-play-live hidden" data-count="tour-google-play" href="https://play.google.com/store/apps/details?id=com.knighted.app&amp;referrer=utm_source%3Dsite"><img src="/knighted/google-play-badge.svg" alt="Get it on Google Play" width="190" height="56"></a>
-            <a class="store-soon js-appstore is-soon" data-count="tour-app-store" aria-disabled="true"><span>App Store</span>Coming soon to</a>
+            <a class="store-soon js-appstore is-soon" data-count="tour-app-store-soon" aria-disabled="true"><span>App Store</span>Coming soon to</a>
+            <a class="store-badge js-appstore-live hidden" data-count="tour-app-store" href="https://apps.apple.com/app/id6834007501"><img src="/knighted/app-store-badge.svg" alt="Download on the App Store" width="168" height="56"></a>
         </div>
-        <p class="store-note">Free to play. No account needed.</p>
+        <p class="store-note">Free to play. No sign-up.</p>
         <div class="btn-row"><a class="btn btn-primary" data-count="tour-explore-knighted" href="/getknighted">Explore Knighted!</a></div>
     </section>
 
@@ -261,7 +262,7 @@
     <div class="wrap">
         <span>© 2026 Harpra Games</span>
         <nav aria-label="Footer"><a href="/getknighted">Knighted!</a><a href="/knighted/knights-tour" aria-current="page">The Knight's Tour</a><a href="/knighted/how-to-solve">How to Solve</a><a href="/knighted/support">Help &amp; Support</a><a href="/knighted/privacy">Privacy Policy</a><a href="mailto:support@harpragames.com">support@harpragames.com</a></nav>
-        <p class="legal">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+        <p class="legal">Google Play and the Google Play logo are trademarks of Google LLC. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
     </div>
 </footer>
 <script src="/analytics.js"></script>
@@ -269,17 +270,17 @@
 // The store row: the same launch switches as /getknighted (flip both pages
 // together, site/README.md).
 (function () {
-    var APP_STORE = '';    // set when the iPhone app is live
-    var PLAY_LIVE = false; // true the day the Play listing is public
+    var APP_STORE = 'https://apps.apple.com/app/id6834007501'; // '' until the iPhone app is live
+    var PLAY_LIVE = true;  // false until the Play listing is public
     var all = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
     if (PLAY_LIVE) {
         all('.js-play-live', function (e) { e.classList.remove('hidden'); });
         all('.js-play-prelaunch', function (e) { e.classList.add('hidden'); });
     }
-    if (APP_STORE) all('.js-appstore', function (a) {
-        a.href = APP_STORE; a.classList.remove('is-soon'); a.removeAttribute('aria-disabled');
-        a.textContent = 'Download on the App Store';
-    });
+    if (APP_STORE) {
+        all('.js-appstore', function (e) { e.classList.add('hidden'); });
+        all('.js-appstore-live', function (a) { a.href = APP_STORE; a.classList.remove('hidden'); });
+    }
 })();
 
 // The hero board: the tour played the way the app's Guide me shows a move.

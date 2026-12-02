@@ -83,10 +83,10 @@
   QR the app makes points here (src/sharelink.js), so this address must never
   move or break.
 
-  Phones arriving from OUTSIDE the site (a share, a QR, a typed address) go
-  straight to their own store; a visitor who came from another page of this
-  site is reading about the game, so stays. Computers, and iPhones until the
-  App Store link exists, see the page.
+  Phones arriving from a share link or a QR scan (?src=) go straight to their
+  own store; a typed address, a link with no ?src=, or a visitor from another
+  page of this site sees the page and its store buttons (owner, 2026-11-28).
+  Computers always see the page.
 
   Share links carry ?src=<context> (daily, classic, invite, trivia, stats,
   daily_stuck), &look=<card format> and &p=<the sharer's platform, android|ios>;
@@ -97,7 +97,7 @@
   SEARCH ENGINES AND THEIR VISITORS ARE NEVER SENT ON (2026-10-26): Google's
   crawler presents itself as an Android phone, and a page that sends it to
   Play is never indexed. Crawlers and people arriving from a search read the
-  page; shares, QR scans and typed visits still go straight to a store.
+  page; shares and QR scans still go straight to a store.
 
   TO LAUNCH ON IPHONE: paste the App Store URL into APP_STORE below.
 
@@ -127,9 +127,10 @@
                     <div class="btn-row">
                         <span class="store-soon is-soon js-play-prelaunch" data-count="google-play-soon-hero" aria-disabled="true"><span>Google Play</span>Coming soon to</span>
                         <a class="store-badge js-play js-play-live hidden" data-count="google-play-hero" href="https://play.google.com/store/apps/details?id=com.knighted.app"><img src="/knighted/google-play-badge.svg" alt="Get it on Google Play" width="190" height="56"></a>
-                        <a class="store-soon js-appstore is-soon" data-count="app-store-hero" aria-disabled="true"><span>App Store</span>Coming soon to</a>
+                        <a class="store-soon js-appstore is-soon" data-count="app-store-soon-hero" aria-disabled="true"><span>App Store</span>Coming soon to</a>
+                        <a class="store-badge js-appstore-live hidden" data-count="app-store-hero" href="https://apps.apple.com/app/id6834007501"><img src="/knighted/app-store-badge.svg" alt="Download on the App Store" width="168" height="56"></a>
                     </div>
-                    <p class="store-note">Free to play. No account needed.</p>
+                    <p class="store-note">Free to play. No sign-up.</p>
                 </div>
                 <!-- iPhones, until the App Store link exists: the news first, Play
                      as a small line for an Android owner reading on an iPhone. -->
@@ -294,9 +295,10 @@
                 <div class="btn-row" style="justify-content: center;">
                     <span class="store-soon is-soon js-play-prelaunch" data-count="google-play-soon-bottom" aria-disabled="true"><span>Google Play</span>Coming soon to</span>
                     <a class="store-badge js-play js-play-live hidden" data-count="google-play-bottom" href="https://play.google.com/store/apps/details?id=com.knighted.app"><img src="/knighted/google-play-badge.svg" alt="Get it on Google Play" width="190" height="56"></a>
-                    <a class="store-soon js-appstore is-soon" data-count="app-store-bottom" aria-disabled="true"><span>App Store</span>Coming soon to</a>
+                    <a class="store-soon js-appstore is-soon" data-count="app-store-soon-bottom" aria-disabled="true"><span>App Store</span>Coming soon to</a>
+                    <a class="store-badge js-appstore-live hidden" data-count="app-store-bottom" href="https://apps.apple.com/app/id6834007501"><img src="/knighted/app-store-badge.svg" alt="Download on the App Store" width="168" height="56"></a>
                 </div>
-                <p class="store-note">Free to play. No account needed.</p>
+                <p class="store-note">Free to play. No sign-up.</p>
             </div>
             <p class="js-soon hidden muted">Coming soon to iPhone<span class="js-play-live hidden">. On Android? <a class="js-play" data-count="google-play-soon-bottom" href="https://play.google.com/store/apps/details?id=com.knighted.app">Get it on Google Play</a></span><span class="js-play-prelaunch"> and Android</span>.</p>
         </div>
@@ -307,19 +309,19 @@
     <div class="wrap">
         <span>© 2026 Harpra Games</span>
         <nav aria-label="Footer"><a href="/getknighted">Knighted!</a><a href="/knighted/knights-tour">The Knight's Tour</a><a href="/knighted/how-to-solve">How to Solve</a><a href="/knighted/support">Help &amp; Support</a><a href="/knighted/privacy">Privacy Policy</a><a href="mailto:support@harpragames.com">support@harpragames.com</a></nav>
-        <p class="legal">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+        <p class="legal">Google Play and the Google Play logo are trademarks of Google LLC. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
     </div>
 </footer>
 <script src="/analytics.js"></script>
 <script>
 (function () {
     var PLAY = 'https://play.google.com/store/apps/details?id=com.knighted.app';
-    var APP_STORE = '';   // e.g. 'https://apps.apple.com/app/id1234567890' -- set when the iPhone app is live
-    // LAUNCH SWITCH: true the day the Play listing is public. Until then the
-    // listing answers 'not found', so both stores say 'Coming soon', Android
-    // visitors stay on this page, and Google's badge (which must point at a
-    // live listing) is not shown.
-    var PLAY_LIVE = false;
+    // LAUNCH SWITCHES (set for launch day, 2026-12-02; moved up from 12-07 once Apple approved): publish this page only
+    // once BOTH listings open -- Google's badge must point at a live listing,
+    // and Apple allows its badge only for an app on sale. With APP_STORE ''
+    // and PLAY_LIVE false, both stores say 'Coming soon' and nobody is sent on.
+    var APP_STORE = 'https://apps.apple.com/app/id6834007501';
+    var PLAY_LIVE = true;
 
     var q = new URLSearchParams(location.search);
     var src = q.get('src') || '', look = q.get('look') || '', sharer = q.get('p') || '';
@@ -338,9 +340,11 @@
                          (sharer ? '&utm_campaign=from_' + sharer : '')
                  : 'utm_source=' + (fromSearch ? 'search' : fromSite ? 'site' : 'direct');
     var playUrl = PLAY + '&referrer=' + encodeURIComponent(referrer);
-    // Only arrivals from outside go straight on to a store: never a crawler,
-    // a search visitor or someone already browsing this site.
-    var sendOn = !fromSite && !fromSearch && !crawler;
+    // Only share links and QR scans (they carry ?src=) go straight on to a
+    // store (owner, 2026-11-28): a typed address or a link with no ?src= (a
+    // social bio, an email) sees this page and its store buttons. Never a
+    // crawler, a search visitor or someone already browsing this site.
+    var sendOn = !!src && !fromSite && !fromSearch && !crawler;
 
     var android = /Android/i.test(ua);
     // iPadOS reports itself as a Mac; a touch screen gives it away.
@@ -352,15 +356,11 @@
     if (sharer) details.sharer = sharer;
 
     all('.js-play', function (a) { a.href = playUrl; });
+    // Apple's own badge (knighted/app-store-badge.svg, from Apple's badge
+    // tool, unaltered) replaces the "Coming soon" button.
     if (APP_STORE) {
-        all('.js-appstore', function (a) {
-            a.href = APP_STORE; a.classList.remove('is-soon'); a.removeAttribute('aria-disabled');
-            /* AT LAUNCH: replace this text with Apple's official "Download on the
-               App Store" badge (its own badge tool) and add Apple's trademark
-               line to the footer -- Apple allows the badge only once the app is
-               live, which is why it is not here yet. */
-            a.textContent = 'Download on the App Store';
-        });
+        all('.js-appstore', function (e) { e.classList.add('hidden'); });
+        all('.js-appstore-live', function (a) { a.href = APP_STORE; a.classList.remove('hidden'); });
     }
     if (PLAY_LIVE) {
         all('.js-play-live', function (e) { e.classList.remove('hidden'); });
