@@ -322,6 +322,14 @@
     // and PLAY_LIVE false, both stores say 'Coming soon' and nobody is sent on.
     var APP_STORE = 'https://apps.apple.com/app/id6834007501';
     var PLAY_LIVE = true;
+    // APPLE CAMPAIGN TAGS (owner, 2026-12-03): pt is the provider token from App
+    // Store Connect (Analytics > Campaigns > Generate a campaign link; it is the
+    // same on every link and is public). With it set, every App Store link from
+    // this page carries ct = the arrival source (share-invite, qr, share-classic,
+    // site, direct...) -- the same label Play gets as utm_medium/utm_source -- so
+    // App Store Connect > Analytics > Campaigns splits downloads by channel. Empty
+    // pt: the plain link, untagged.
+    var APPLE_PT = '129789058';
 
     var q = new URLSearchParams(location.search);
     var src = q.get('src') || '', look = q.get('look') || '', sharer = q.get('p') || '';
@@ -340,6 +348,7 @@
                          (sharer ? '&utm_campaign=from_' + sharer : '')
                  : 'utm_source=' + (fromSearch ? 'search' : fromSite ? 'site' : 'direct');
     var playUrl = PLAY + '&referrer=' + encodeURIComponent(referrer);
+    var appStoreUrl = APP_STORE && APPLE_PT ? APP_STORE + '?pt=' + APPLE_PT + '&ct=' + encodeURIComponent(source) + '&mt=8' : APP_STORE;
     // Only share links and QR scans (they carry ?src=) go straight on to a
     // store (owner, 2026-11-28): a typed address or a link with no ?src= (a
     // social bio, an email) sees this page and its store buttons. Never a
@@ -360,7 +369,7 @@
     // tool, unaltered) replaces the "Coming soon" button.
     if (APP_STORE) {
         all('.js-appstore', function (e) { e.classList.add('hidden'); });
-        all('.js-appstore-live', function (a) { a.href = APP_STORE; a.classList.remove('hidden'); });
+        all('.js-appstore-live', function (a) { a.href = appStoreUrl; a.classList.remove('hidden'); });
     }
     if (PLAY_LIVE) {
         all('.js-play-live', function (e) { e.classList.remove('hidden'); });
@@ -373,7 +382,7 @@
         if (PLAY_LIVE && sendOn) { count('redirect: google-play', details).then(function () { location.replace(playUrl); }); return; }
     } else if (apple) {
         if (APP_STORE) {
-            if (sendOn) { count('redirect: app-store', details).then(function () { location.replace(APP_STORE); }); return; }
+            if (sendOn) { count('redirect: app-store', details).then(function () { location.replace(appStoreUrl); }); return; }
         } else {
             all('.js-stores', function (s) { s.classList.add('hidden'); });
             all('.js-soon', function (p) { p.classList.remove('hidden'); });
